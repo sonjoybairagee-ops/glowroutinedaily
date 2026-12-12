@@ -44,6 +44,7 @@ export const metadata: Metadata = {
     images: ["/og-default.png"],
   },
   robots: { index: true, follow: true },
+  verification: { other: { "p:domain_verify": "adf0a491f4f055ba41c158b5ec4326f9" } },
   icons: { icon: "/logo.png", apple: "/logo.png" },
 };
 
