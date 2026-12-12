@@ -7,7 +7,7 @@ export const SITE_URL = (
   process.env.NEXT_PUBLIC_SITE_URL ?? "https://example.com"
 ).replace(/\/$/, "");
 
-export const SITE_NAME = "Glow Routine Daily";
+export const SITE_NAME = "The Skin Chart";
 export const SITE_TAGLINE =
   "Simple skincare & hair care routines, charts and checklists you can actually follow.";
 export const SITE_DESCRIPTION =
