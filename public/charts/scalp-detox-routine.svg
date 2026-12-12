@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+<rect width="1000" height="1500" fill="#fbf6f0"/>
+<rect x="30" y="30" width="940" height="1440" rx="40" fill="#ffffff" stroke="#e8b4b8" stroke-width="4"/>
+<text x="500" y="105" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" letter-spacing="6" fill="#c06572">HAIR CARE ROUTINE</text>
+<text x="500" y="175" text-anchor="middle" font-family="Georgia,serif" font-size="52" font-weight="bold" fill="#3e3436">Scalp Detox Routine</text>
+<line x1="180" y1="220" x2="820" y2="220" stroke="#e8b4b8" stroke-width="2"/>
+<circle cx="120" cy="330" r="32" fill="#e8b4b8"/>
+<text x="120" y="342" text-anchor="middle" font-family="Arial,sans-serif" font-size="32" font-weight="bold" fill="#3e3436">1</text>
+<text x="180" y="343" font-family="Arial,sans-serif" font-size="36" fill="#3e3436">Start dry: brush and loosen</text>
+<circle cx="120" cy="435" r="32" fill="#e8b4b8"/>
+<text x="120" y="447" text-anchor="middle" font-family="Arial,sans-serif" font-size="32" font-weight="bold" fill="#3e3436">2</text>
+<text x="180" y="448" font-family="Arial,sans-serif" font-size="36" fill="#3e3436">Protect dry ends (optional)</text>
+<circle cx="120" cy="540" r="32" fill="#e8b4b8"/>
+<text x="120" y="552" text-anchor="middle" font-family="Arial,sans-serif" font-size="32" font-weight="bold" fill="#3e3436">3</text>
+<text x="180" y="553" font-family="Arial,sans-serif" font-size="36" fill="#3e3436">The clarifying wash</text>
+<circle cx="120" cy="645" r="32" fill="#e8b4b8"/>
+<text x="120" y="657" text-anchor="middle" font-family="Arial,sans-serif" font-size="32" font-weight="bold" fill="#3e3436">4</text>
+<text x="180" y="658" font-family="Arial,sans-serif" font-size="36" fill="#3e3436">Condition the lengths, not the scalp</text>
+<circle cx="120" cy="750" r="32" fill="#e8b4b8"/>
+<text x="120" y="762" text-anchor="middle" font-family="Arial,sans-serif" font-size="32" font-weight="bold" fill="#3e3436">5</text>
+<text x="180" y="763" font-family="Arial,sans-serif" font-size="36" fill="#3e3436">Keep aftercare light</text>
+<rect x="80" y="1140" width="840" height="160" rx="28" fill="#fbf6f0" stroke="#9caf88" stroke-width="2"/>
+<text x="500" y="1205" text-anchor="middle" font-family="Georgia,serif" font-size="32" font-weight="bold" fill="#5f7a4e">Gentle · Simple · Consistent</text>
+<text x="500" y="1258" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" fill="#3e3436">Save this chart and follow at your own pace</text>
+<text x="500" y="1420" text-anchor="middle" font-family="Georgia,serif" font-size="36" fill="#c06572">🌸 Glow Routine Daily</text>
+</svg>

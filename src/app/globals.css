@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-cream: #fbf6f0;
+  --color-blush: #e8b4b8;
+  --color-rose: #c06572;
+  --color-sage: #9caf88;
+  --color-sage-deep: #5f7a4e;
+  --color-ink: #3e3436;
+  --font-display: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* ---- Article (MDX) typography ---- */
+.prose {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: color-mix(in srgb, var(--color-ink) 88%, transparent);
+}
+.prose > * + * {
+  margin-top: 1.1em;
+}
+.prose h2 {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--color-ink);
+  margin-top: 1.9em;
+  scroll-margin-top: 5rem;
+}
+.prose h3 {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  margin-top: 1.6em;
+  scroll-margin-top: 5rem;
+}
+.prose a {
+  color: var(--color-rose);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.prose strong {
+  color: var(--color-ink);
+}
+.prose ul,
+.prose ol {
+  padding-left: 1.4em;
+}
+.prose ul {
+  list-style: disc;
+}
+.prose ol {
+  list-style: decimal;
+}
+.prose li + li {
+  margin-top: 0.35em;
+}
+.prose blockquote {
+  border-left: 3px solid var(--color-blush);
+  padding-left: 1em;
+  font-style: italic;
+  color: color-mix(in srgb, var(--color-ink) 75%, transparent);
+}
+/* Routine chart tables */
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  background: #fff;
+  border: 1px solid color-mix(in srgb, var(--color-blush) 55%, transparent);
+  border-radius: 1rem;
+  overflow: hidden;
+  display: block;
+  overflow-x: auto;
+}
+.prose thead th {
+  background: color-mix(in srgb, var(--color-blush) 35%, #fff);
+  font-weight: 600;
+  text-align: left;
+  color: var(--color-ink);
+}
+.prose th,
+.prose td {
+  padding: 0.65rem 0.9rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--color-blush) 35%, transparent);
+  vertical-align: top;
+}
+.prose tbody tr:last-child td {
+  border-bottom: none;
+}
+.prose img {
+  border-radius: 1.25rem;
+  max-width: 100%;
+  height: auto;
+}
+.prose hr {
+  border-color: color-mix(in srgb, var(--color-blush) 50%, transparent);
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+  }
+}

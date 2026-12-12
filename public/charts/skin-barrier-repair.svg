@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1500" viewBox="0 0 1000 1500">
+<rect width="1000" height="1500" fill="#fbf6f0"/>
+<rect x="30" y="30" width="940" height="1440" rx="40" fill="#ffffff" stroke="#e8b4b8" stroke-width="4"/>
+<text x="500" y="100" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" letter-spacing="6" fill="#c06572">SKIN BARRIER REPAIR</text>
+<text x="500" y="150" text-anchor="middle" font-family="Georgia,serif" font-size="60" font-weight="bold" fill="#3e3436">Gentle Reset Chart</text>
+<text x="80" y="280" font-family="Georgia,serif" font-size="44" font-weight="bold" fill="#5f7a4e">☀️ Morning</text>
+<circle cx="115" cy="372" r="30" fill="#e8b4b8"/><text x="115" y="386" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="bold" fill="#3e3436">1</text><text x="175" y="388" font-family="Arial,sans-serif" font-size="38" fill="#3e3436">Lukewarm water rinse</text>
+<circle cx="115" cy="450" r="30" fill="#e8b4b8"/><text x="115" y="464" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="bold" fill="#3e3436">2</text><text x="175" y="466" font-family="Arial,sans-serif" font-size="38" fill="#3e3436">Hydrating toner (optional)</text>
+<circle cx="115" cy="528" r="30" fill="#e8b4b8"/><text x="115" y="542" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="bold" fill="#3e3436">3</text><text x="175" y="544" font-family="Arial,sans-serif" font-size="38" fill="#3e3436">Ceramide moisturizer</text>
+<circle cx="115" cy="606" r="30" fill="#e8b4b8"/><text x="115" y="620" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="bold" fill="#3e3436">4</text><text x="175" y="622" font-family="Arial,sans-serif" font-size="38" fill="#3e3436">Sunscreen SPF 30+</text>
+<text x="80" y="712" font-family="Georgia,serif" font-size="44" font-weight="bold" fill="#5f7a4e">🌙 Night</text>
+<circle cx="115" cy="804" r="30" fill="#e8b4b8"/><text x="115" y="818" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="bold" fill="#3e3436">1</text><text x="175" y="820" font-family="Arial,sans-serif" font-size="38" fill="#3e3436">Gentle fragrance-free cleanser</text>
+<circle cx="115" cy="882" r="30" fill="#e8b4b8"/><text x="115" y="896" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="bold" fill="#3e3436">2</text><text x="175" y="898" font-family="Arial,sans-serif" font-size="38" fill="#3e3436">Hydrating toner (skip if stings)</text>
+<circle cx="115" cy="960" r="30" fill="#e8b4b8"/><text x="115" y="974" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="bold" fill="#3e3436">3</text><text x="175" y="976" font-family="Arial,sans-serif" font-size="38" fill="#3e3436">Ceramide moisturizer (richer)</text>
+<circle cx="115" cy="1038" r="30" fill="#e8b4b8"/><text x="115" y="1052" text-anchor="middle" font-family="Arial,sans-serif" font-size="34" font-weight="bold" fill="#3e3436">4</text><text x="175" y="1054" font-family="Arial,sans-serif" font-size="38" fill="#3e3436">Occlusive balm on dry spots</text>
+<rect x="80" y="1140" width="840" height="170" rx="24" fill="#fbf6f0" stroke="#9caf88" stroke-width="2"/>
+<text x="500" y="1205" text-anchor="middle" font-family="Georgia,serif" font-size="32" font-weight="bold" fill="#5f7a4e">Pause for 2–4 weeks:</text>
+<text x="500" y="1260" text-anchor="middle" font-family="Arial,sans-serif" font-size="30" fill="#3e3436">Retinol · AHA/BHA · Vitamin C · Scrubs · Fragrance</text>
+<text x="500" y="1420" text-anchor="middle" font-family="Georgia,serif" font-size="36" fill="#c06572">🌸 Glow Routine Daily</text>
+</svg>

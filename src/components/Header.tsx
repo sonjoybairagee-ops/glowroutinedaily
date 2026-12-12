@@ -1,0 +1,89 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { SITE_NAME } from "@/lib/site";
+
+const NAV = [
+  { href: "/blog", label: "Routines" },
+  { href: "/quiz", label: "Routine Quiz" },
+  { href: "/category/korean-skincare", label: "Korean Skincare" },
+  { href: "/category/hair-care", label: "Hair Care" },
+  { href: "/about", label: "About" },
+];
+
+export default function Header() {
+  const [open, setOpen] = useState(false);
+  const pathname = usePathname();
+
+  const isActive = (href: string) =>
+    pathname === href || (href === "/blog" && pathname.startsWith("/blog/"));
+
+  return (
+    <header className="sticky top-0 z-40 border-b border-blush/40 bg-cream/90 backdrop-blur">
+      <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3 sm:px-6">
+        <Link
+          href="/"
+          onClick={() => setOpen(false)}
+          className="flex items-center gap-2"
+        >
+          <span aria-hidden className="text-2xl">🌸</span>
+          <span className="font-display text-lg font-semibold tracking-tight text-ink sm:text-xl">
+            {SITE_NAME}
+          </span>
+        </Link>
+
+        <nav className="hidden items-center gap-1.5 text-sm sm:flex">
+          {NAV.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={`rounded-full px-3.5 py-1.5 transition ${
+                isActive(item.href)
+                  ? "bg-blush/40 font-semibold text-ink"
+                  : "text-ink/80 hover:bg-blush/25 hover:text-ink"
+              }`}
+            >
+              {item.label}
+            </Link>
+          ))}
+        </nav>
+
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-label="Toggle navigation menu"
+          onClick={() => setOpen((prev) => !prev)}
+          className="rounded-full border border-blush/60 bg-white px-3 py-1.5 text-sm font-medium text-ink transition hover:bg-blush/20 sm:hidden"
+        >
+          {open ? "✕ Close" : "☰ Menu"}
+        </button>
+      </div>
+
+      {open ? (
+        <nav
+          aria-label="Mobile navigation"
+          className="border-t border-blush/30 bg-cream px-4 py-3 sm:hidden"
+        >
+          <div className="flex flex-col gap-1">
+            {NAV.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setOpen(false)}
+                className={`rounded-2xl px-3 py-2 text-sm font-medium transition ${
+                  isActive(item.href)
+                    ? "bg-blush/35 font-semibold text-ink"
+                    : "text-ink/85 hover:bg-blush/25 hover:text-ink"
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </div>
+        </nav>
+      ) : null}
+    </header>
+  );
+}
