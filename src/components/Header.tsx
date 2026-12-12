@@ -26,9 +26,16 @@ export default function Header() {
         <Link
           href="/"
           onClick={() => setOpen(false)}
-          className="flex items-center gap-2"
+          className="flex items-center gap-2.5"
         >
-          <span aria-hidden className="text-2xl">🌸</span>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/logo.png"
+            alt=""
+            width={32}
+            height={32}
+            className="h-8 w-8 object-contain"
+          />
           <span className="font-display text-lg font-semibold tracking-tight text-ink sm:text-xl">
             {SITE_NAME}
           </span>

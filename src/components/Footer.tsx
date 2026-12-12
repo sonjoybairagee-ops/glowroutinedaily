@@ -6,8 +6,16 @@ export default function Footer() {
     <footer className="mt-16 border-t border-blush/40 bg-white/60">
       <div className="mx-auto grid max-w-5xl gap-8 px-4 py-10 sm:grid-cols-3 sm:px-6">
         <div>
-          <p className="font-display text-lg font-semibold text-ink">
-            🌸 {SITE_NAME}
+          <p className="flex items-center gap-2 font-display text-lg font-semibold text-ink">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src="/logo.png"
+              alt=""
+              width={28}
+              height={28}
+              className="h-7 w-7 object-contain"
+            />
+            <span>{SITE_NAME}</span>
           </p>
           <p className="mt-2 text-sm leading-relaxed text-ink/70">
             {SITE_TAGLINE}
