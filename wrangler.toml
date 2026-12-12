@@ -1,0 +1,8 @@
+name = "glowroutinedaily"
+compatibility_date = "2026-12-12"
+
+# Static site: Next.js export output in ./out
+# This tells Cloudflare to serve static assets only — no OpenNext / server mode.
+[assets]
+directory = "./out"
+not_found_handling = "404-page"
