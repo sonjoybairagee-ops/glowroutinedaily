@@ -8,6 +8,7 @@ import { SITE_NAME } from "@/lib/site";
 const NAV = [
   { href: "/blog", label: "Routines" },
   { href: "/quiz", label: "Routine Quiz" },
+  { href: "/mix-checker", label: "Mix Checker" },
   { href: "/category/korean-skincare", label: "Korean Skincare" },
   { href: "/category/hair-care", label: "Hair Care" },
   { href: "/about", label: "About" },

@@ -6,10 +6,12 @@ import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
 import Faq from "@/components/Faq";
 import PostCard from "@/components/PostCard";
+import RoutineChecklist from "@/components/RoutineChecklist";
 import SaveButton from "@/components/SaveButton";
 import ShareActions from "@/components/ShareActions";
 import { AdSlot } from "@/components/Ads";
 import { chartPngPath } from "@/lib/format";
+import { getRoutineSteps } from "@/lib/routine-steps";
 import {
   extractHeadings,
   formatDate,
@@ -287,6 +289,13 @@ export default async function PostPage({
           options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
         />
       </div>
+
+      {/* Interactive daily checklist — steps parsed from this post's chart
+          table when present, otherwise per-category defaults. */}
+      <RoutineChecklist
+        slug={post.slug}
+        steps={getRoutineSteps(post.category, post.content)}
+      />
 
       {/* Free chart download CTA */}
       <section className="no-print mt-12 rounded-3xl border border-blush/40 bg-blush/20 px-6 py-8 text-center">
