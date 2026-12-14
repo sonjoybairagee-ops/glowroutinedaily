@@ -68,121 +68,199 @@ export default function HeroSlider() {
   const current = SLIDES[index];
 
   return (
-    <div
-      className="relative overflow-hidden rounded-3xl border border-blush/50 bg-white shadow-sm"
-      onMouseEnter={() => setHoverPaused(true)}
-      onMouseLeave={() => setHoverPaused(false)}
-      onFocusCapture={() => setFocusPaused(true)}
-      onBlurCapture={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
-          setFocusPaused(false);
-        }
-      }}
-      aria-roledescription="carousel"
-      aria-label="Featured routine highlights"
-    >
-      <div className="relative aspect-[3/2] w-full">
-        {SLIDES.map((slide, i) => (
-          <picture
-            key={slide.base}
-            className={`absolute inset-0 ${
-              reducedMotion ? "" : "transition-opacity duration-700"
-            } ${i === index ? "opacity-100" : "pointer-events-none opacity-0"}`}
-          >
-            <source srcSet={`${slide.base}.avif`} type="image/avif" />
-            <source srcSet={`${slide.base}.webp`} type="image/webp" />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={`${slide.base}.jpg`}
-              alt={slide.alt}
-              width={1024}
-              height={682}
-              loading={i === 0 ? "eager" : "lazy"}
-              fetchPriority={i === 0 ? "high" : "auto"}
-              decoding="async"
-              className="h-full w-full object-cover"
-            />
-          </picture>
-        ))}
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-ink/35 to-transparent" />
-      </div>
-
-      {/* Category pill caption */}
-      <Link
-        href={current.href}
-        className="absolute bottom-3.5 left-3.5 rounded-full bg-cream/95 px-3.5 py-1.5 text-xs font-semibold text-ink shadow-sm backdrop-blur transition hover:bg-white"
-      >
-        {current.label} →
-      </Link>
-
-      {/* Pause / play + Prev / Next controls */}
-      <div className="absolute right-3.5 bottom-3 flex items-center gap-1.5">
-        <button
-          type="button"
-          onClick={() => setUserPaused((prev) => !prev)}
-          aria-pressed={userPaused}
-          aria-label={userPaused ? "Play slideshow" : "Pause slideshow"}
-          title={userPaused ? "Play slideshow" : "Pause slideshow"}
-          className="flex h-8 w-8 items-center justify-center rounded-full bg-cream/90 text-ink shadow-sm backdrop-blur transition hover:bg-white"
-        >
-          {userPaused ? (
-            <svg
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              aria-hidden="true"
-              className="h-3.5 w-3.5"
-            >
-              <path d="M8 5.5v13l11-6.5-11-6.5Z" />
-            </svg>
-          ) : (
-            <svg
-              viewBox="0 0 24 24"
-              fill="currentColor"
-              aria-hidden="true"
-              className="h-3.5 w-3.5"
-            >
-              <rect x="7" y="5.5" width="3.4" height="13" rx="1" />
-              <rect x="13.6" y="5.5" width="3.4" height="13" rx="1" />
-            </svg>
-          )}
-        </button>
-        <button
-          type="button"
-          onClick={prevSlide}
-          aria-label="Previous slide"
-          className="flex h-8 w-8 items-center justify-center rounded-full bg-cream/90 text-sm font-semibold text-ink shadow-sm backdrop-blur transition hover:bg-white"
-        >
-          ‹
-        </button>
-        <button
-          type="button"
-          onClick={nextSlide}
-          aria-label="Next slide"
-          className="flex h-8 w-8 items-center justify-center rounded-full bg-cream/90 text-sm font-semibold text-ink shadow-sm backdrop-blur transition hover:bg-white"
-        >
-          ›
-        </button>
-      </div>
-
-      {/* Dots */}
+    <div className="relative">
+      {/* Offset frame + soft glow for a layered, editorial feel */}
       <div
-        className="absolute top-3.5 right-3.5 flex items-center gap-1.5 rounded-full bg-ink/25 px-2.5 py-1.5 backdrop-blur"
-        role="tablist"
-        aria-label="Choose a slide"
+        aria-hidden="true"
+        className="absolute -inset-2 rounded-[2.4rem] border border-blush/50 sm:-inset-3"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute -right-6 -top-6 h-28 w-28 rounded-full bg-blush/40 blur-2xl"
+      />
+
+      <div
+        className="relative overflow-hidden rounded-[2rem] border border-white/70 bg-white/60 p-1.5 shadow-[0_30px_70px_-35px_rgba(62,52,54,0.5)] backdrop-blur"
+        onMouseEnter={() => setHoverPaused(true)}
+        onMouseLeave={() => setHoverPaused(false)}
+        onFocusCapture={() => setFocusPaused(true)}
+        onBlurCapture={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+            setFocusPaused(false);
+          }
+        }}
+        aria-roledescription="carousel"
+        aria-label="Featured routine highlights"
       >
-        {SLIDES.map((slide, i) => (
-          <button
-            key={slide.base}
-            type="button"
-            role="tab"
-            aria-selected={i === index}
-            aria-label={`Slide ${i + 1}: ${slide.label}`}
-            onClick={() => setIndex(i)}
-            className={`h-2 rounded-full transition-all ${
-              i === index ? "w-5 bg-white" : "w-2 bg-white/60 hover:bg-white/85"
-            }`}
+        <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[1.6rem] bg-cream sm:aspect-[16/10] lg:aspect-[4/5]">
+          {SLIDES.map((slide, i) => (
+            <picture
+              key={slide.base}
+              className={`absolute inset-0 ${
+                reducedMotion ? "" : "transition-opacity duration-700"
+              } ${i === index ? "opacity-100" : "pointer-events-none opacity-0"}`}
+            >
+              <source srcSet={`${slide.base}.avif`} type="image/avif" />
+              <source srcSet={`${slide.base}.webp`} type="image/webp" />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={`${slide.base}.jpg`}
+                alt={slide.alt}
+                width={1024}
+                height={682}
+                loading={i === 0 ? "eager" : "lazy"}
+                fetchPriority={i === 0 ? "high" : "auto"}
+                decoding="async"
+                className={`h-full w-full object-cover ${
+                  reducedMotion
+                    ? ""
+                    : "transition-transform duration-[7000ms] ease-out"
+                } ${i === index ? "scale-[1.04]" : "scale-100"}`}
+              />
+            </picture>
+          ))}
+
+          {/* Depth + legibility */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink/55 via-ink/5 to-transparent"
           />
-        ))}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 rounded-[1.6rem] ring-1 ring-inset ring-white/20"
+          />
+
+          {/* Dots */}
+          <div
+            className="absolute right-3 top-3 flex items-center gap-1.5 rounded-full border border-white/20 bg-ink/25 px-2.5 py-1.5 backdrop-blur"
+            role="tablist"
+            aria-label="Choose a slide"
+          >
+            {SLIDES.map((slide, i) => (
+              <button
+                key={slide.base}
+                type="button"
+                role="tab"
+                aria-selected={i === index}
+                aria-label={`Slide ${i + 1}: ${slide.label}`}
+                onClick={() => setIndex(i)}
+                className={`h-1.5 rounded-full transition-all ${
+                  i === index
+                    ? "w-5 bg-white"
+                    : "w-1.5 bg-white/60 hover:bg-white/85"
+                }`}
+              />
+            ))}
+          </div>
+
+          {/* Featured guide + controls */}
+          <div className="absolute inset-x-3 bottom-3 flex items-end justify-between gap-2">
+            <Link
+              href={current.href}
+              className="group max-w-[62%] rounded-2xl border border-white/50 bg-cream/95 px-3.5 py-2.5 text-ink shadow-lg backdrop-blur transition hover:bg-white sm:max-w-[65%]"
+            >
+              <span className="block text-[10px] font-semibold uppercase tracking-[0.16em] text-sage-deep">
+                Featured guide
+              </span>
+              <span className="mt-0.5 flex items-center gap-1.5 font-display text-sm font-semibold leading-tight sm:text-base">
+                {current.label}
+                <span
+                  aria-hidden="true"
+                  className="text-rose transition-transform duration-300 group-hover:translate-x-0.5"
+                >
+                  →
+                </span>
+              </span>
+            </Link>
+
+            <div className="flex shrink-0 items-center gap-0.5 rounded-full border border-white/25 bg-ink/40 p-1 text-white shadow-sm backdrop-blur">
+              <button
+                type="button"
+                onClick={() => setUserPaused((prev) => !prev)}
+                aria-pressed={userPaused}
+                aria-label={userPaused ? "Play slideshow" : "Pause slideshow"}
+                title={userPaused ? "Play slideshow" : "Pause slideshow"}
+                className="flex h-8 w-8 items-center justify-center rounded-full transition hover:bg-white/20"
+              >
+                {userPaused ? (
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    className="h-3 w-3"
+                  >
+                    <path d="M8 5.5v13l11-6.5-11-6.5Z" />
+                  </svg>
+                ) : (
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                    className="h-3 w-3"
+                  >
+                    <rect x="7" y="5.5" width="3.4" height="13" rx="1" />
+                    <rect x="13.6" y="5.5" width="3.4" height="13" rx="1" />
+                  </svg>
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={prevSlide}
+                aria-label="Previous slide"
+                className="flex h-8 w-8 items-center justify-center rounded-full transition hover:bg-white/20"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  className="h-4 w-4"
+                >
+                  <path d="m14.5 5-7 7 7 7" />
+                </svg>
+              </button>
+              <button
+                type="button"
+                onClick={nextSlide}
+                aria-label="Next slide"
+                className="flex h-8 w-8 items-center justify-center rounded-full transition hover:bg-white/20"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth={2}
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  className="h-4 w-4"
+                >
+                  <path d="m9.5 5 7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          {/* Slide timer */}
+          {reducedMotion ? null : (
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 bottom-0 h-0.5 bg-white/25"
+            >
+              <div
+                key={`${index}-${paused}`}
+                className="h-full origin-left bg-white/85"
+                style={{
+                  animation: `hero-progress ${ROTATE_MS}ms linear forwards`,
+                  animationPlayState: paused ? "paused" : "running",
+                }}
+              />
+            </div>
+          )}
+        </div>
       </div>
     </div>
   );

@@ -8,6 +8,7 @@ const VALID_CATEGORIES = new Set([
   "skin-concerns",
   "hair-care",
   "body-care-glow-up",
+  "makeup-beauty",
 ]);
 
 const postsDir = path.join(process.cwd(), "content", "posts");

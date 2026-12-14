@@ -34,6 +34,16 @@ body {
   font-family: var(--font-sans);
 }
 
+/* Homepage hero slide timer (see HeroSlider). */
+@keyframes hero-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
 /* ---- Article (MDX) typography ---- */
 .prose {
   font-size: 1.0625rem;

@@ -27,6 +27,7 @@ const CATEGORY_KICKERS = {
   "skin-concerns": "SKIN CONCERNS",
   "hair-care": "HAIR CARE",
   "body-care-glow-up": "BODY CARE & GLOW-UP",
+  "makeup-beauty": "MAKEUP & BEAUTY",
 };
 
 const TITLE_SIZES = [58, 52, 46, 42, 38, 34];

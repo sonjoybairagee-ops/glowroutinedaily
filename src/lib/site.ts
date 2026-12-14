@@ -25,7 +25,7 @@ export interface Pillar {
   description: string;
 }
 
-/** The 5 content pillars from the plan. Post frontmatter `category` uses these slugs. */
+/** The 6 content pillars from the plan. Post frontmatter `category` uses these slugs. */
 export const PILLARS: Pillar[] = [
   {
     slug: "skincare-routine",
@@ -56,6 +56,12 @@ export const PILLARS: Pillar[] = [
     name: "Body Care & Glow-Up",
     description:
       "Shower routines, body care steps and 7/30-day glow-up checklists for skin and hair.",
+  },
+  {
+    slug: "makeup-beauty",
+    name: "Makeup & Beauty",
+    description:
+      "Simple makeup charts for beginners — natural no-makeup looks, blush placement, lip combos and 5-minute everyday routines.",
   },
 ];
 
