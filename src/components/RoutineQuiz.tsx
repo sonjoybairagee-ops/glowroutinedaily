@@ -1,8 +1,11 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
+import PillarIcon from "@/components/PillarIcon";
 import PostCard from "@/components/PostCard";
 import type { PostMeta } from "@/lib/format";
+import { trackEvent } from "@/lib/track";
 
 interface Option {
   id: string;
@@ -15,35 +18,35 @@ const FOCUS_OPTIONS: (Option & { category: string })[] = [
   {
     id: "skincare-routine",
     category: "skincare-routine",
-    label: "🧴 Daily Face Skincare",
+    label: "Daily Face Skincare",
     sublabel: "Morning & night steps by skin type",
     keywords: ["skincare", "routine"],
   },
   {
     id: "korean-skincare",
     category: "korean-skincare",
-    label: "✨ Korean Glass Skin",
+    label: "Korean Glass Skin",
     sublabel: "Gentle hydration & K-beauty layering",
     keywords: ["korean", "glass", "7-skin"],
   },
   {
     id: "skin-concerns",
     category: "skin-concerns",
-    label: "🌿 Skin Concerns & Repair",
+    label: "Skin Concerns & Repair",
     sublabel: "Barrier repair, dark spots, dark circles, sensitivity",
     keywords: ["barrier", "dark", "sensitive", "dry"],
   },
   {
     id: "hair-care",
     category: "hair-care",
-    label: "💆‍♀️ Hair Growth & Hair Care",
+    label: "Hair Growth & Hair Care",
     sublabel: "Wash rhythm, scalp care, dry or curly hair",
     keywords: ["hair", "scalp", "curly"],
   },
   {
     id: "body-care-glow-up",
     category: "body-care-glow-up",
-    label: "🛁 Body Care & Glow-Up",
+    label: "Body Care & Glow-Up",
     sublabel: "Shower routine, winter skin & 30-day checklists",
     keywords: ["body", "shower", "night", "30-day"],
   },
@@ -140,6 +143,17 @@ export default function RoutineQuiz({ posts }: { posts: PostMeta[] }) {
 
   const progress = step === 4 ? 100 : Math.round(((step - 1) / 3) * 100);
 
+  // Fires once each time the visitor reaches the results screen.
+  useEffect(() => {
+    if (step !== 4) return;
+    trackEvent("quiz_complete", {
+      focus,
+      detail: detail?.id ?? "",
+      pace: pace?.id ?? "",
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [step]);
+
   return (
     <div className="mt-8 rounded-3xl border border-blush/50 bg-white p-6 shadow-sm sm:p-8">
       {/* Progress bar */}
@@ -170,11 +184,19 @@ export default function RoutineQuiz({ posts }: { posts: PostMeta[] }) {
                 }}
                 className="rounded-2xl border border-blush/50 bg-cream/40 p-4 text-left transition hover:border-rose hover:bg-blush/15"
               >
-                <p className="font-display text-base font-semibold text-ink">
-                  {opt.label}
-                </p>
+                <span className="flex items-center gap-2">
+                  <PillarIcon
+                    slug={opt.category}
+                    className="h-5 w-5 shrink-0 text-sage-deep"
+                  />
+                  <span className="font-display text-base font-semibold text-ink">
+                    {opt.label}
+                  </span>
+                </span>
                 {opt.sublabel ? (
-                  <p className="mt-1 text-xs text-ink/65">{opt.sublabel}</p>
+                  <span className="mt-1 block pl-7 text-xs text-ink/65">
+                    {opt.sublabel}
+                  </span>
                 ) : null}
               </button>
             ))}
@@ -246,7 +268,7 @@ export default function RoutineQuiz({ posts }: { posts: PostMeta[] }) {
         <div className="mt-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 className="font-display text-2xl font-semibold text-ink">
-              Recommended for you 🌸
+              Recommended for you
             </h2>
             <button
               type="button"
@@ -257,8 +279,15 @@ export default function RoutineQuiz({ posts }: { posts: PostMeta[] }) {
             </button>
           </div>
           <p className="mt-2 text-sm text-ink/70">
-            Save your favorites with 🤍 Save so you can find them anytime in{" "}
-            <span className="font-medium text-ink">Routines → Saved</span>.
+            Save your favorites with the heart button so you can find them
+            anytime in{" "}
+            <Link
+              href="/saved"
+              className="font-medium text-rose underline underline-offset-2"
+            >
+              Saved routines
+            </Link>
+            .
           </p>
           <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {recommendations.map((post) => (

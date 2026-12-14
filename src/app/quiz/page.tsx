@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import RoutineQuiz from "@/components/RoutineQuiz";
+import LazyQuiz from "@/components/LazyQuiz";
 import { getAllPosts } from "@/lib/posts";
 import { SITE_NAME } from "@/lib/site";
 
@@ -25,14 +25,14 @@ export default function QuizPage() {
         30-Second Finder
       </p>
       <h1 className="mt-3 font-display text-3xl font-semibold text-ink sm:text-4xl">
-        Find your routine ✨
+        Find your routine
       </h1>
       <p className="mt-3 max-w-2xl text-ink/70">
         Not sure where to start? Answer three quick questions and we&apos;ll
         match you with the right routine chart.
       </p>
 
-      <RoutineQuiz posts={posts} />
+      <LazyQuiz posts={posts} />
     </div>
   );
 }

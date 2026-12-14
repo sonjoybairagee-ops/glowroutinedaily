@@ -9,6 +9,8 @@ export interface PostMeta {
   description: string;
   /** ISO date, e.g. 2026-12-12 */
   date: string;
+  /** Optional ISO date of the last meaningful update (defaults to `date`). */
+  updated?: string;
   /** One of the pillar slugs in src/lib/site.ts */
   category: string;
   keywords: string[];

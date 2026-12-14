@@ -6,7 +6,7 @@ import { PILLARS, SITE_URL } from "@/lib/site";
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPages = ["", "/blog", "/quiz", "/mix-checker", "/about", "/contact", "/privacy", "/disclaimer"];
+  const staticPages = ["", "/blog", "/checklist", "/quiz", "/mix-checker", "/about", "/contact", "/privacy", "/disclaimer"];
   const now = new Date();
 
   return [
@@ -24,7 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     })),
     ...getAllPosts().map((post) => ({
       url: `${SITE_URL}/blog/${post.slug}`,
-      lastModified: new Date(`${post.date}T00:00:00Z`),
+      lastModified: new Date(`${post.updated ?? post.date}T00:00:00Z`),
       changeFrequency: "monthly" as const,
       priority: 0.9,
     })),

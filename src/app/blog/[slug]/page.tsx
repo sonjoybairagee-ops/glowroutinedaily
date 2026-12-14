@@ -4,7 +4,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { MDXRemote } from "next-mdx-remote/rsc";
 import remarkGfm from "remark-gfm";
+import ChartLightbox from "@/components/ChartLightbox";
+import EmailCapture from "@/components/EmailCapture";
 import Faq from "@/components/Faq";
+import PinterestCta from "@/components/PinterestCta";
 import PostCard from "@/components/PostCard";
 import RoutineChecklist from "@/components/RoutineChecklist";
 import SaveButton from "@/components/SaveButton";
@@ -16,6 +19,7 @@ import {
   extractHeadings,
   formatDate,
   getAllPosts,
+  getAdjacentPosts,
   getPost,
   getReadingTime,
   getRelatedPosts,
@@ -48,10 +52,16 @@ export async function generateMetadata({
   if (!post) return {};
 
   const url = `${SITE_URL}/blog/${post.slug}`;
-  const ogChart = chartPngPath(post.chartImage);
-  const images = ogChart
-    ? [{ url: ogChart, width: 1000, height: 1500, alt: `${post.title} — routine chart` }]
-    : [{ url: "/og-default.png", width: 1200, height: 630 }];
+  const chartPng = chartPngPath(post.chartImage);
+  const ogImage = `/og/${post.slug}.png`;
+  const images = [
+    {
+      url: ogImage,
+      width: 1200,
+      height: 630,
+      alt: `${post.title} — ${SITE_NAME} routine chart`,
+    },
+  ];
 
   return {
     title: post.title,
@@ -65,7 +75,7 @@ export async function generateMetadata({
       description: post.description,
       url,
       publishedTime: post.date,
-      modifiedTime: post.date,
+      modifiedTime: post.updated ?? post.date,
       section: pillarBySlug(post.category)?.name,
       tags: post.keywords,
       images,
@@ -77,9 +87,10 @@ export async function generateMetadata({
       images: images.map((i) => i.url),
     },
     other: {
-      // Pinterest rich pin description (keyword-rich, from frontmatter).
+      // Pinterest rich pin: keyword-rich description + the portrait chart.
       "pinterest:description":
         post.pinterestDescription ?? post.description,
+      ...(chartPng ? { "pinterest:media": `${SITE_URL}${chartPng}` } : {}),
     },
   };
 }
@@ -95,11 +106,19 @@ export default async function PostPage({
 
   const pillar = pillarBySlug(post.category);
   const related = getRelatedPosts(post, 3);
+  const { previous, next } = getAdjacentPosts(post);
   const headings = extractHeadings(post.content);
   const readingTime = getReadingTime(post.content);
   const url = `${SITE_URL}/blog/${post.slug}`;
   const chartPng = chartPngPath(post.chartImage);
   const mediaUrl = chartPng ? `${SITE_URL}${chartPng}` : undefined;
+
+  // Only posts that actually discuss active ingredients get the Mix Checker
+  // callout — hair/body basics do not need it.
+  const mixRelevant =
+    /retinol|vitamin c|niacinamide|salicylic|glycolic|benzoyl|azelaic|hyaluronic|exfoliat|\bacids?\b/i.test(
+      `${post.title} ${post.description} ${post.keywords.join(" ")} ${post.content}`,
+    );
 
   const seenHeadingIds = new Map<string, number>();
   const headingId = (children: ReactNode) => {
@@ -163,9 +182,9 @@ export default async function PostPage({
     headline: post.title,
     description: post.description,
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified: post.updated ?? post.date,
     mainEntityOfPage: url,
-    image: mediaUrl,
+    image: `${SITE_URL}/og/${post.slug}.png`,
     author: { "@type": "Organization", name: SITE_NAME },
     publisher: { "@type": "Organization", name: SITE_NAME },
     keywords: post.keywords.join(", "),
@@ -219,9 +238,12 @@ export default async function PostPage({
       </h1>
       <p className="mt-3 text-sm text-ink/60">
         {formatDate(post.date)}
+        {post.updated && post.updated !== post.date
+          ? ` · Updated ${formatDate(post.updated)}`
+          : ""}
         {" · "}
         {readingTime} min read
-        {pillar ? ` · ${pillar.emoji} ${pillar.name}` : ""}
+        {pillar ? ` · ${pillar.name}` : ""}
       </p>
       <p className="mt-4 text-lg leading-relaxed text-ink/75">
         {post.description}
@@ -238,25 +260,13 @@ export default async function PostPage({
       </div>
 
       {post.chartImage ? (
-        <figure className="mt-8">
-          {/* Chart image: Pinterest-saveable (1000×1500). Plain <img> for static export. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={post.chartImage}
-            alt={`${post.title} — routine chart`}
-            className="mx-auto w-full max-w-md rounded-3xl border border-blush/40 shadow-sm"
-          />
-          <figcaption className="no-print mt-3 text-center text-sm text-ink/60">
-            📌 Pin this chart, or{" "}
-            <Link
-              href={`/download/${post.slug}`}
-              className="font-medium text-rose hover:underline"
-            >
-              download the free printable chart
-            </Link>
-            .
-          </figcaption>
-        </figure>
+        <ChartLightbox
+          src={post.chartImage}
+          downloadSrc={chartPng}
+          alt={`${post.title} — routine chart`}
+          title={post.title}
+          slug={post.slug}
+        />
       ) : null}
 
       {headings.length >= 2 ? (
@@ -297,6 +307,26 @@ export default async function PostPage({
         steps={getRoutineSteps(post.category, post.content)}
       />
 
+      {mixRelevant ? (
+        <aside className="no-print mt-12 rounded-3xl border border-sage/40 bg-sage/10 px-6 py-6 sm:flex sm:items-center sm:justify-between sm:gap-6">
+          <div>
+            <h2 className="font-display text-xl font-semibold text-ink">
+              Can I mix this with&hellip;?
+            </h2>
+            <p className="mt-1 text-sm leading-relaxed text-ink/75">
+              Retinol, vitamin C, niacinamide, exfoliating acids — check whether
+              two ingredients are safe to layer or better split AM/PM.
+            </p>
+          </div>
+          <Link
+            href="/mix-checker"
+            className="mt-4 inline-block shrink-0 rounded-full bg-sage-deep px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-sage-deep/90 sm:mt-0"
+          >
+            Check the mix →
+          </Link>
+        </aside>
+      ) : null}
+
       {/* Free chart download CTA */}
       <section className="no-print mt-12 rounded-3xl border border-blush/40 bg-blush/20 px-6 py-8 text-center">
         <h2 className="font-display text-2xl font-semibold text-ink">
@@ -316,6 +346,9 @@ export default async function PostPage({
 
       {post.faq?.length ? <Faq items={post.faq} /> : null}
 
+      <PinterestCta />
+      <EmailCapture source={`post:${post.slug}`} className="mt-12" />
+
       <div className="mt-12 flex flex-col gap-4 border-t border-blush/40 pt-5 sm:flex-row sm:items-center sm:justify-between">
         <p className="text-xs leading-relaxed text-ink/55">
           Disclaimer: This article is general information about skincare and
@@ -334,6 +367,42 @@ export default async function PostPage({
           Back to top ↑
         </a>
       </div>
+
+      {previous || next ? (
+        <nav
+          aria-label="Previous and next routine"
+          className="no-print mt-12 grid gap-4 sm:grid-cols-2"
+        >
+          {previous ? (
+            <Link
+              href={`/blog/${previous.slug}`}
+              className="group rounded-2xl border border-blush/40 bg-white p-4 transition hover:border-rose/40 hover:shadow-sm"
+            >
+              <span className="text-xs font-semibold uppercase tracking-wide text-ink/50">
+                ← Previous routine
+              </span>
+              <span className="mt-1 block font-display text-base font-semibold leading-snug text-ink transition group-hover:text-rose">
+                {previous.title}
+              </span>
+            </Link>
+          ) : (
+            <span className="hidden sm:block" />
+          )}
+          {next ? (
+            <Link
+              href={`/blog/${next.slug}`}
+              className="group rounded-2xl border border-blush/40 bg-white p-4 text-right transition hover:border-rose/40 hover:shadow-sm"
+            >
+              <span className="text-xs font-semibold uppercase tracking-wide text-ink/50">
+                Next routine →
+              </span>
+              <span className="mt-1 block font-display text-base font-semibold leading-snug text-ink transition group-hover:text-rose">
+                {next.title}
+              </span>
+            </Link>
+          ) : null}
+        </nav>
+      ) : null}
 
       {related.length ? (
         <section aria-label="Related routines" className="mt-14">

@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PostCard from "@/components/PostCard";
+import PillarIcon from "@/components/PillarIcon";
 import { getPostsByCategory } from "@/lib/posts";
-import { PILLARS, pillarBySlug } from "@/lib/site";
+import { PILLARS, SITE_URL, pillarBySlug } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -48,9 +49,55 @@ export default async function CategoryPage({
   if (!pillar) notFound();
 
   const posts = getPostsByCategory(slug);
+  const url = `${SITE_URL}/category/${pillar.slug}`;
+
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: "Routines",
+        item: `${SITE_URL}/blog`,
+      },
+      {
+        "@type": "ListItem",
+        position: 3,
+        name: pillar.name,
+        item: url,
+      },
+    ],
+  };
+
+  const itemListJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    name: `${pillar.name} routines`,
+    description: pillar.description,
+    url,
+    numberOfItems: posts.length,
+    itemListElement: posts.map((post, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: post.title,
+      url: `${SITE_URL}/blog/${post.slug}`,
+    })),
+  };
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      {posts.length ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
+        />
+      ) : null}
       <nav aria-label="Breadcrumb" className="text-sm text-ink/60">
         <Link href="/" className="hover:text-rose">Home</Link>
         {" / "}
@@ -60,7 +107,9 @@ export default async function CategoryPage({
       </nav>
 
       <div className="mt-5 flex flex-wrap items-center gap-3">
-        <span aria-hidden className="text-4xl">{pillar.emoji}</span>
+        <span className="flex h-12 w-12 items-center justify-center rounded-full border border-blush/60 bg-blush/15 text-sage-deep">
+          <PillarIcon slug={pillar.slug} className="h-7 w-7" />
+        </span>
         <span className="rounded-full bg-blush/25 px-3 py-1 text-xs font-semibold text-ink/80">
           {posts.length} {posts.length === 1 ? "routine" : "routines"}
         </span>
@@ -78,7 +127,7 @@ export default async function CategoryPage({
         </div>
       ) : (
         <p className="mt-10 rounded-3xl border border-dashed border-blush bg-white/60 px-6 py-10 text-center text-ink/70">
-          Routines for this category are coming soon. 🌸
+          Routines for this category are coming soon.
         </p>
       )}
     </div>

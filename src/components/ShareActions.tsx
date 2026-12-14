@@ -44,16 +44,17 @@ export default function ShareActions({
         href={pinterestHref}
         target="_blank"
         rel="noopener noreferrer"
+        data-event="pin_click"
         className="rounded-full border border-blush bg-white px-4 py-2 text-xs font-semibold text-ink transition hover:bg-blush/20"
       >
-        📌 Pin on Pinterest
+        Pin on Pinterest
       </a>
       <button
         type="button"
         onClick={handleCopy}
         className="rounded-full border border-blush bg-white px-4 py-2 text-xs font-semibold text-ink transition hover:bg-blush/20"
       >
-        {copied ? "✓ Link copied" : "🔗 Copy link"}
+        {copied ? "Link copied" : "Copy link"}
       </button>
       {showPrint ? (
         <button
@@ -61,7 +62,7 @@ export default function ShareActions({
           onClick={() => window.print()}
           className="rounded-full border border-blush bg-white px-4 py-2 text-xs font-semibold text-ink transition hover:bg-blush/20"
         >
-          🖨️ Print chart
+          Print chart
         </button>
       ) : null}
     </div>

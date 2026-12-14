@@ -1,7 +1,9 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import PillarIcon from "@/components/PillarIcon";
 import PostCard from "@/components/PostCard";
+import { HeartIcon } from "@/components/icons";
 import type { PostMeta } from "@/lib/format";
 import { useSavedSlugs } from "@/lib/saved";
 import type { Pillar } from "@/lib/site";
@@ -63,7 +65,7 @@ export default function BlogBrowser({ posts, pillars }: BlogBrowserProps) {
         <button
           type="button"
           onClick={() => setActiveCategory("all")}
-          className={`rounded-full border px-4 py-1.5 text-sm transition ${
+          className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-sm transition ${
             activeCategory === "all"
               ? "border-rose bg-rose text-white"
               : "border-blush/60 bg-white text-ink/80 hover:bg-blush/25"
@@ -74,26 +76,28 @@ export default function BlogBrowser({ posts, pillars }: BlogBrowserProps) {
         <button
           type="button"
           onClick={() => setActiveCategory("saved")}
-          className={`rounded-full border px-4 py-1.5 text-sm transition ${
+          className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-sm transition ${
             activeCategory === "saved"
               ? "border-rose bg-rose text-white"
               : "border-blush/60 bg-white text-ink/80 hover:bg-blush/25"
           }`}
         >
-          ❤️ Saved ({savedSlugs.length})
+          <HeartIcon filled className="h-3.5 w-3.5" />
+          Saved ({savedSlugs.length})
         </button>
         {pillars.map((pillar) => (
           <button
             key={pillar.slug}
             type="button"
             onClick={() => setActiveCategory(pillar.slug)}
-            className={`rounded-full border px-4 py-1.5 text-sm transition ${
+            className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-sm transition ${
               activeCategory === pillar.slug
                 ? "border-rose bg-rose text-white"
                 : "border-blush/60 bg-white text-ink/80 hover:bg-blush/25"
             }`}
           >
-            {pillar.emoji} {pillar.name}
+            <PillarIcon slug={pillar.slug} className="h-4 w-4" />
+            {pillar.name}
           </button>
         ))}
       </nav>

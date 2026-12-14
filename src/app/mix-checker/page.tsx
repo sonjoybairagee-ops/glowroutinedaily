@@ -92,7 +92,7 @@ export default function MixCheckerPage() {
       />
 
       <p className="text-sm font-semibold uppercase tracking-wide text-rose">
-        🧪 Ingredient checker
+        Ingredient checker
       </p>
       <h1 className="mt-2 font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
         Can I mix these?

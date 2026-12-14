@@ -1,12 +1,12 @@
-# Glow Routine Daily — Skincare + Hair Care Blog
+# The Skin Chart — Skincare + Hair Care Blog
 
 Next.js (App Router, TypeScript) static-export blog. MDX posts, Pinterest-ready
 routine charts, SEO metadata + FAQ schema, AdSense/Adsterra placeholders that
 render nothing until you add your IDs. Deploys free on Netlify / Cloudflare Pages.
 
-Brand name in the site is **Glow Routine Daily**. The final domain is not bought
-yet (GlowRoutineDaily.com was taken) — the site uses `https://example.com` as a
-placeholder until you set `NEXT_PUBLIC_SITE_URL`.
+Brand name, contact email and Pinterest URL live in `src/lib/site.ts`. Set
+`NEXT_PUBLIC_SITE_URL` to the production domain (`https://theskinchart.com`)
+so canonical URLs, sitemap, robots.txt and OG tags point there.
 
 ## Run locally
 
@@ -33,8 +33,8 @@ NEXT_PUBLIC_SITE_URL=https://your-final-domain.com
 
 Then set the same variable in Netlify / Cloudflare Pages env settings and
 redeploy. Canonical URLs, sitemap, robots.txt and OG tags all follow it.
-Brand name/tagline live in `src/lib/site.ts`; contact email placeholder is
-there too (`CONTACT_EMAIL` — replace `hello@example.com`).
+Brand name/tagline live in `src/lib/site.ts`; the contact inbox is set there
+too (`CONTACT_EMAIL` — currently `hello@theskinchart.com`).
 
 ## Add a new post
 
@@ -46,6 +46,7 @@ there too (`CONTACT_EMAIL` — replace `hello@example.com`).
 title: "Skincare Routine for Dry Skin (Winter Edition)"
 description: "One or two sentences with the main keyword — used in Google + Pinterest."
 date: "2026-12-20"
+updated: "2026-12-24"          # optional; drives sitemap lastmod + dateModified
 category: "skincare-routine"   # pillar slug, see src/lib/site.ts PILLARS
 keywords:
   - skincare routine for dry skin
@@ -63,7 +64,9 @@ faq:
    until AdSense is configured).
 4. `npm run build` — the post appears on the homepage, `/blog`, its category
    page, the sitemap, related-posts sections, and gets a `/download/<slug>`
-   chart page automatically.
+   chart page automatically. A branded 1200×630 OG card is generated into
+   `public/og/<slug>.png` before every dev/build run (`npm run og:generate`
+   to run it manually).
 
 Post structure that works (from the plan): hook intro → chart table →
 step-by-step → common mistakes → FAQ → internal links to 2–3 related posts.
@@ -81,18 +84,78 @@ NEXT_PUBLIC_ADSENSE_ID=ca-pub-XXXXXXXXXXXXXXXX
 # Adsterra Social Bar script URL from the Adsterra dashboard:
 NEXT_PUBLIC_ADSTERRA_SOCIAL_BAR_SRC=https://…
 
-# Adsterra DirectLink for the honest "Download Free Chart" button:
+# Adsterra DirectLink — optional secondary link on /download pages:
 NEXT_PUBLIC_ADSTERRA_DIRECTLINK=https://…
 ```
 
 - Until `NEXT_PUBLIC_ADSENSE_ID` is set, **no ad code renders anywhere** —
   clean for AdSense review.
 - In-article slots: `<AdSlot slot="..." />` in MDX, with slot IDs from AdSense.
-- The download button honestly shows "Download coming soon" until the
-  DirectLink is set; the chart image is always directly viewable. No fake
-  buttons, no self-clicks — keep the accounts safe.
+- The chart PNG download is always the primary button. If a DirectLink is set
+  it appears as a clearly labelled secondary link; the chart is always
+  directly viewable. No fake buttons, no self-clicks — keep the accounts safe.
 - Keep Adsterra formats that don't risk the AdSense account (no popunders on
   AdSense pages). AdSense is the main income; Adsterra is extra.
+
+## Analytics (optional)
+
+Both tags are opt-in via env vars — with no IDs set, the site loads nothing and
+sends no events.
+
+```bash
+# Umami website ID (cloud or self-hosted)
+NEXT_PUBLIC_UMAMI_WEBSITE_ID=
+NEXT_PUBLIC_UMAMI_SRC=https://cloud.umami.is/script.js
+
+# Pinterest Tag ID
+NEXT_PUBLIC_PINTEREST_TAG_ID=
+```
+
+Custom events sent to both tags when available:
+
+| Event | Fired when |
+| --- | --- |
+| `pin_click` | Any "Pin on Pinterest" / "Save to Pinterest" button |
+| `quiz_complete` | Visitor reaches the Routine Quiz results |
+| `checklist_done` | Every step in a daily checklist is ticked |
+| `affiliate_click` | The Adsterra partner link on a download page |
+
+Add `data-event="pin_click"` (plus optional `data-event-label="…"`) to any
+server-rendered link to track clicks declaratively.
+
+## Newsletter lead magnet (optional)
+
+The "5 free printable starter charts" form posts JSON (`{ email, source }`) to
+whatever endpoint you configure — Formspree, Buttondown, ConvertKit, a Worker,
+etc. With no endpoint set, the form renders nowhere.
+
+```bash
+NEXT_PUBLIC_NEWSLETTER_ENDPOINT=https://…
+```
+
+It appears in the footer and at the end of every post (with a honeypot field and
+inline success/error states).
+
+## Quality checks
+
+```bash
+npm test            # unit tests: mix checker, routine steps, streak logic
+npm run typecheck   # TypeScript
+npm run validate    # content/frontmatter checks
+npm run build       # static export into out/
+```
+
+GitHub Actions runs all four on every push to `main` and on pull requests
+(`.github/workflows/ci.yml`).
+
+## Image helpers
+
+```bash
+npm run hero:optimize   # hero JPG → AVIF + WebP (≤1200px wide)
+npm run icons:generate  # PWA 192/512, maskable icon, apple-touch-icon
+npm run og:generate     # per-post 1200×630 social cards
+npm run charts:png      # SVG charts → 1000×1500 PNGs
+```
 
 ## Deploy (free)
 
@@ -112,20 +175,28 @@ and claim the site on Pinterest (rich pins meta is already in every post).
 ```
 content/posts/          MDX posts (frontmatter + content)
 public/charts/          1000×1500 routine chart images (Pinterest size)
+public/hero/            hero JPGs + generated AVIF/WebP versions
+public/og/              generated 1200×630 social cards (gitignored)
+public/manifest.webmanifest + PWA/apple icons
+scripts/                chart, OG, hero and icon helpers
 src/app/                pages: home, blog, blog/[slug], category/[slug],
-                        download/[slug], about, privacy, disclaimer, contact,
+                        download/[slug], checklist, saved, quiz, mix-checker,
+                        about, privacy, disclaimer, contact,
                         sitemap.ts, robots.ts
-src/components/         Header, Footer, PostCard, Faq, Ads (placeholders)
-src/lib/site.ts         brand, SITE_URL, 5 content pillars
-src/lib/posts.ts        MDX loading, related posts
+src/components/         Header, Footer, PostCard, ChartLightbox, RoutineChecklist,
+                        MixChecker, HeroSlider, EmailCapture, Ads, Analytics
+src/lib/site.ts         brand, SITE_URL, Pinterest URL, 5 pillars
+src/lib/posts.ts        MDX loading, adjacent/related posts
+src/lib/track.ts        analytics event helper
 ```
 
 ## Still to fill in before launch
 
 - [ ] Buy final domain → set `NEXT_PUBLIC_SITE_URL`
-- [ ] Real contact email in `src/lib/site.ts`
+- [x] Real contact email in `src/lib/site.ts`
 - [ ] Pinterest business account + claim website + boards per pillar
 - [ ] Google Search Console + submit sitemap
 - [ ] 15–20 posts → apply AdSense → set `NEXT_PUBLIC_ADSENSE_ID`
 - [ ] Adsterra Social Bar + DirectLink env vars
+- [ ] Umami / Pinterest Tag IDs (optional)
 - [ ] Replace placeholder SVG charts with designed pin/chart images as you go

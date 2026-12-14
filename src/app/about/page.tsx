@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PillarIcon from "@/components/PillarIcon";
 import { PILLARS, SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -18,7 +19,7 @@ export default function AboutPage() {
   return (
     <div className="mx-auto max-w-3xl px-4 py-12 sm:px-6">
       <h1 className="font-display text-3xl font-semibold text-ink sm:text-4xl">
-        About {SITE_NAME} 🌸
+        About {SITE_NAME}
       </h1>
       <div className="prose mt-6">
         <p>
@@ -36,9 +37,11 @@ export default function AboutPage() {
         <ul>
           {PILLARS.map((pillar) => (
             <li key={pillar.slug}>
-              <Link href={`/category/${pillar.slug}`}>
-                {pillar.emoji} {pillar.name}
-              </Link>{" "}
+              <PillarIcon
+                slug={pillar.slug}
+                className="mr-1.5 inline-block h-4 w-4 align-[-0.15em] text-sage-deep"
+              />
+              <Link href={`/category/${pillar.slug}`}>{pillar.name}</Link>{" "}
               — {pillar.description}
             </li>
           ))}

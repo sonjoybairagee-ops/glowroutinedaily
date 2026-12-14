@@ -34,12 +34,10 @@ export async function generateMetadata({
 /**
  * Honest chart download page.
  *
- * TODO(sonjoy): set NEXT_PUBLIC_ADSTERRA_DIRECTLINK in .env.local (and in
- * Netlify / Cloudflare Pages env settings) to your Adsterra DirectLink URL.
- * The button below then links there, clearly labelled. Until it is set, the
- * button honestly says the download is coming soon — no fake button, no
- * fake countdown, no misleading behavior. The chart image itself is always
- * directly viewable below, so visitors are never blocked.
+ * The PNG chart is the primary download and is always available. If
+ * NEXT_PUBLIC_ADSTERRA_DIRECTLINK is configured it is shown as a secondary
+ * link below the real download, clearly labelled — never disguised as the
+ * main button.
  */
 export default async function DownloadPage({
   params,
@@ -79,29 +77,33 @@ export default async function DownloadPage({
       ) : null}
 
       <div className="no-print mt-8 flex flex-col items-center gap-4">
-        {directLink ? (
+        {chartPng ? (
+          <a
+            href={chartPng}
+            download
+            className="rounded-full bg-rose px-8 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-rose/90"
+          >
+            Download chart (PNG)
+          </a>
+        ) : directLink ? (
           <a
             href={directLink}
             rel="nofollow sponsored noopener"
+            data-event="affiliate_click"
             className="rounded-full bg-rose px-8 py-3.5 text-sm font-semibold text-white shadow-sm transition hover:bg-rose/90"
           >
             Download free chart
           </a>
-        ) : (
-          <span
-            aria-disabled="true"
-            className="cursor-not-allowed rounded-full bg-ink/15 px-8 py-3.5 text-sm font-semibold text-ink/50"
-          >
-            Download coming soon
-          </span>
-        )}
-        {post.chartImage ? (
+        ) : null}
+        {chartPng && directLink ? (
           <a
-            href={chartPng ?? post.chartImage}
-            download
-            className="text-sm font-medium text-rose hover:underline"
+            href={directLink}
+            rel="nofollow sponsored noopener"
+            data-event="affiliate_click"
+            data-event-label="partner_direct_link"
+            className="text-sm font-medium text-ink/60 underline-offset-2 hover:text-rose hover:underline"
           >
-            Or save the chart image (PNG) directly
+            Or download from our partner site
           </a>
         ) : null}
         <ShareActions

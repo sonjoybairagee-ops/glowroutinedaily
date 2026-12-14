@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    name: Typecheck, test, validate, build
+    runs-on: ubuntu-latest
+    env:
+      # Produce production canonical URLs in the build artifacts.
+      NEXT_PUBLIC_SITE_URL: https://theskinchart.com
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - run: npm ci
+
+      - name: Unit tests
+        run: npm test
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Validate content
+        run: npm run validate
+
+      - name: Build static site
+        run: npm run build

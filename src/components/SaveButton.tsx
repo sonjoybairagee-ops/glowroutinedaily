@@ -1,5 +1,6 @@
 "use client";
 
+import { HeartIcon } from "@/components/icons";
 import { toggleSavedSlug, useSavedSlugs } from "@/lib/saved";
 
 interface SaveButtonProps {
@@ -21,7 +22,7 @@ export default function SaveButton({ slug, compact = false }: SaveButtonProps) {
         e.stopPropagation();
         toggleSavedSlug(slug);
       }}
-      className={
+      className={`inline-flex items-center gap-1.5 ${
         compact
           ? `rounded-full border px-2.5 py-1 text-xs font-medium transition ${
               isSaved
@@ -33,9 +34,10 @@ export default function SaveButton({ slug, compact = false }: SaveButtonProps) {
                 ? "border-rose/40 bg-blush/30 text-rose"
                 : "border-blush bg-white text-ink hover:bg-blush/20"
             }`
-      }
+      }`}
     >
-      {isSaved ? "❤️ Saved" : "🤍 Save"}
+      <HeartIcon filled={isSaved} className="h-3.5 w-3.5" />
+      {isSaved ? "Saved" : "Save"}
     </button>
   );
 }

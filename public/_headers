@@ -1,0 +1,17 @@
+# Cloudflare Pages / Netlify style headers.
+# Hashed build output never changes, so cache it for a year.
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Chart images and hero images change rarely.
+/charts/*
+  Cache-Control: public, max-age=604800
+
+/hero/*
+  Cache-Control: public, max-age=604800
+
+# Security headers for every response.
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

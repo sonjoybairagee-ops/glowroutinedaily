@@ -222,9 +222,9 @@ export interface MixResult {
 }
 
 const HEADLINES: Record<Verdict, string> = {
-  safe: "✅ Safe together",
-  separate: "⏰ Use AM / PM separately",
-  alternate: "⚠️ Alternate nights — avoid layering",
+  safe: "Safe together",
+  separate: "Use AM / PM separately",
+  alternate: "Alternate nights — avoid layering",
 };
 
 export function checkMix(aId: string, bId: string): MixResult | null {

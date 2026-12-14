@@ -22,11 +22,19 @@ function parsePost(fileName: string): Post {
       ? data.date.toISOString().slice(0, 10)
       : String(data.date ?? "");
 
+  const updated =
+    data.updated instanceof Date
+      ? data.updated.toISOString().slice(0, 10)
+      : data.updated
+        ? String(data.updated)
+        : undefined;
+
   return {
     slug,
     title: String(data.title ?? slug),
     description: String(data.description ?? ""),
     date,
+    updated,
     category: String(data.category ?? "skincare-routine"),
     keywords: Array.isArray(data.keywords) ? data.keywords.map(String) : [],
     chartImage: data.chartImage ? String(data.chartImage) : undefined,
@@ -114,4 +122,21 @@ export function getRelatedPosts(post: Post, count = 3): Post[] {
   const sameCategory = others.filter((p) => p.category === post.category);
   const rest = others.filter((p) => p.category !== post.category);
   return [...sameCategory, ...rest].slice(0, count);
+}
+
+/**
+ * Previous (older) and next (newer) routine in publication order.
+ * Posts are sorted newest first, so index + 1 is older and index - 1 is newer.
+ */
+export function getAdjacentPosts(post: Post): {
+  previous?: Post;
+  next?: Post;
+} {
+  const posts = getAllPosts();
+  const index = posts.findIndex((p) => p.slug === post.slug);
+  if (index === -1) return {};
+  return {
+    previous: index < posts.length - 1 ? posts[index + 1] : undefined,
+    next: index > 0 ? posts[index - 1] : undefined,
+  };
 }

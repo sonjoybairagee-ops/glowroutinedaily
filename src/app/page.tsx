@@ -1,5 +1,7 @@
 import Link from "next/link";
 import HeroSlider from "@/components/HeroSlider";
+import PillarIcon from "@/components/PillarIcon";
+import PinterestCta from "@/components/PinterestCta";
 import PostCard from "@/components/PostCard";
 import { getAllPosts } from "@/lib/posts";
 import { PILLARS, SITE_NAME, SITE_TAGLINE } from "@/lib/site";
@@ -38,7 +40,7 @@ export default function HomePage() {
               href="/quiz"
               className="rounded-full border border-blush bg-white px-6 py-3 text-sm font-semibold text-ink transition hover:bg-blush/20"
             >
-              ✨ Find my routine
+              Find my routine
             </Link>
           </div>
         </div>
@@ -46,6 +48,13 @@ export default function HomePage() {
           <HeroSlider />
         </div>
       </section>
+
+      <div className="flex flex-wrap items-center justify-center gap-3 rounded-2xl border border-blush/40 bg-white/70 px-4 py-3 sm:justify-between">
+        <p className="text-sm text-ink/70">
+          New routine charts every week — save them on Pinterest.
+        </p>
+        <PinterestCta variant="hero" />
+      </div>
 
       {/* Pillars */}
       <section aria-label="Routine categories" className="mt-4">
@@ -67,7 +76,9 @@ export default function HomePage() {
                 className="group flex flex-col rounded-3xl border border-blush/40 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-rose/40 hover:shadow-md"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <p aria-hidden className="text-3xl">{pillar.emoji}</p>
+                  <span className="flex h-11 w-11 items-center justify-center rounded-full border border-blush/60 bg-blush/15 text-sage-deep transition duration-300 group-hover:border-rose/40 group-hover:bg-blush/30 group-hover:text-rose">
+                    <PillarIcon slug={pillar.slug} className="h-6 w-6" />
+                  </span>
                   <span className="rounded-full bg-cream px-3 py-1 text-xs font-semibold text-sage-deep">
                     {count} {count === 1 ? "routine" : "routines"}
                   </span>
@@ -113,7 +124,7 @@ export default function HomePage() {
       {/* Pinterest CTA */}
       <section className="mt-16 rounded-3xl border border-sage/30 bg-sage/15 px-6 py-10 text-center">
         <h2 className="font-display text-2xl font-semibold text-ink">
-          📌 Save your routine on Pinterest
+          Save your routine on Pinterest
         </h2>
         <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-ink/75">
           Every {SITE_NAME} routine comes with a chart you can pin, print or

@@ -2,20 +2,20 @@
 <rect width="1000" height="1500" fill="#fbf6f0"/>
 <rect x="30" y="30" width="940" height="1440" rx="40" fill="#ffffff" stroke="#e8b4b8" stroke-width="4"/>
 <text x="500" y="105" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" letter-spacing="6" fill="#c06572">SKIN CONCERNS</text>
-<text x="500" y="175" text-anchor="middle" font-family="Georgia,serif" font-size="52" font-weight="bold" fill="#3e3436">How to Fade Dark Spots</text>
-<line x1="180" y1="220" x2="820" y2="220" stroke="#e8b4b8" stroke-width="2"/>
-<circle cx="120" cy="330" r="32" fill="#e8b4b8"/>
-<text x="120" y="342" text-anchor="middle" font-family="Arial,sans-serif" font-size="32" font-weight="bold" fill="#3e3436">1</text>
-<text x="180" y="343" font-family="Arial,sans-serif" font-size="36" fill="#3e3436">Cleanse gently</text>
-<circle cx="120" cy="435" r="32" fill="#e8b4b8"/>
-<text x="120" y="447" text-anchor="middle" font-family="Arial,sans-serif" font-size="32" font-weight="bold" fill="#3e3436">2</text>
-<text x="180" y="448" font-family="Arial,sans-serif" font-size="36" fill="#3e3436">Choose one brightening ingredient</text>
-<circle cx="120" cy="540" r="32" fill="#e8b4b8"/>
-<text x="120" y="552" text-anchor="middle" font-family="Arial,sans-serif" font-size="32" font-weight="bold" fill="#3e3436">3</text>
-<text x="180" y="553" font-family="Arial,sans-serif" font-size="36" fill="#3e3436">Moisturize</text>
-<circle cx="120" cy="645" r="32" fill="#e8b4b8"/>
-<text x="120" y="657" text-anchor="middle" font-family="Arial,sans-serif" font-size="32" font-weight="bold" fill="#3e3436">4</text>
-<text x="180" y="658" font-family="Arial,sans-serif" font-size="36" fill="#3e3436">Sunscreen every single morning</text>
+<text x="500" y="180" text-anchor="middle" font-family="Georgia,serif" font-size="48" font-weight="bold" fill="#3e3436">How to Fade Dark Spots</text>
+<line x1="180" y1="226" x2="820" y2="226" stroke="#e8b4b8" stroke-width="2"/>
+<circle cx="120" cy="311" r="32" fill="#e8b4b8"/>
+<text x="120" y="323" text-anchor="middle" font-family="Arial,sans-serif" font-size="32" font-weight="bold" fill="#3e3436">1</text>
+<text x="180" y="326" font-family="Arial,sans-serif" font-size="36" fill="#3e3436">Cleanse gently</text>
+<circle cx="120" cy="556" r="32" fill="#e8b4b8"/>
+<text x="120" y="568" text-anchor="middle" font-family="Arial,sans-serif" font-size="32" font-weight="bold" fill="#3e3436">2</text>
+<text x="180" y="571" font-family="Arial,sans-serif" font-size="36" fill="#3e3436">Choose one brightening ingredient</text>
+<circle cx="120" cy="801" r="32" fill="#e8b4b8"/>
+<text x="120" y="813" text-anchor="middle" font-family="Arial,sans-serif" font-size="32" font-weight="bold" fill="#3e3436">3</text>
+<text x="180" y="816" font-family="Arial,sans-serif" font-size="36" fill="#3e3436">Moisturize</text>
+<circle cx="120" cy="1046" r="32" fill="#e8b4b8"/>
+<text x="120" y="1058" text-anchor="middle" font-family="Arial,sans-serif" font-size="32" font-weight="bold" fill="#3e3436">4</text>
+<text x="180" y="1061" font-family="Arial,sans-serif" font-size="36" fill="#3e3436">Sunscreen every single morning</text>
 <rect x="80" y="1140" width="840" height="160" rx="28" fill="#fbf6f0" stroke="#9caf88" stroke-width="2"/>
 <text x="500" y="1205" text-anchor="middle" font-family="Georgia,serif" font-size="32" font-weight="bold" fill="#5f7a4e">Gentle · Simple · Consistent</text>
 <text x="500" y="1258" text-anchor="middle" font-family="Arial,sans-serif" font-size="28" fill="#3e3436">Save this chart and follow at your own pace</text>

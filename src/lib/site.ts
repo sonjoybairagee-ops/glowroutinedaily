@@ -13,13 +13,15 @@ export const SITE_TAGLINE =
 export const SITE_DESCRIPTION =
   "Simple skincare and hair care routines by skin type — step-by-step charts, Korean skincare for beginners, hair growth routines and glow-up checklists. Save them on Pinterest, download the free chart, and glow a little every day.";
 
-// TODO(sonjoy): replace with a real inbox on the final domain.
-export const CONTACT_EMAIL = "hello@example.com";
+export const CONTACT_EMAIL = "hello@theskinchart.com";
+
+/** Pinterest profile — visitors can follow from the footer. */
+export const PINTEREST_URL =
+  process.env.NEXT_PUBLIC_PINTEREST_URL ?? "https://www.pinterest.com/TheSkinChart/";
 
 export interface Pillar {
   slug: string;
   name: string;
-  emoji: string;
   description: string;
 }
 
@@ -28,35 +30,30 @@ export const PILLARS: Pillar[] = [
   {
     slug: "skincare-routine",
     name: "Skincare Routine by Skin Type",
-    emoji: "🧴",
     description:
       "Morning and night routines for oily, dry, acne-prone, sensitive and combination skin — in the correct order, with charts.",
   },
   {
     slug: "korean-skincare",
     name: "Korean Skincare",
-    emoji: "✨",
     description:
       "Glass skin routines, the 7-skin method and gentle Korean skincare steps for beginners.",
   },
   {
     slug: "skin-concerns",
     name: "Dark Spots, Dark Circles & Barrier Repair",
-    emoji: "🌿",
     description:
       "Gentle, honest routines for dark spots, dark circles, dry skin and a damaged skin barrier.",
   },
   {
     slug: "hair-care",
     name: "Hair Growth & Hair Care",
-    emoji: "💆‍♀️",
     description:
       "Weekly hair care charts, scalp detox, hair growth routines and care for dry or curly hair at home.",
   },
   {
     slug: "body-care-glow-up",
     name: "Body Care & Glow-Up",
-    emoji: "🛁",
     description:
       "Shower routines, body care steps and 7/30-day glow-up checklists for skin and hair.",
   },
