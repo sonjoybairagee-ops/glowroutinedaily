@@ -14,6 +14,10 @@
  *
  * Two-column charts (Morning/Night) are left untouched.
  *
+ * Charts from newer content batches arrive in a simpler single-column
+ * template (steps at x=170, plain "theskinchart.com" footer). Those get the
+ * same branded layout so every chart matches.
+ *
  * Run: node scripts/relayout-charts.mjs
  */
 import fs from "node:fs";
@@ -131,14 +135,16 @@ for (const file of fs.readdirSync(chartsDir).filter((f) => f.endsWith(".svg"))) 
   const filePath = path.join(chartsDir, file);
   const svg = fs.readFileSync(filePath, "utf8");
 
-  // Single-column template only; Morning/Night charts use a different footer.
-  if (!svg.includes("Gentle · Simple · Consistent")) continue;
+  // Already branded, or a two-column Morning/Night chart — nothing to do.
+  if (svg.includes("Gentle · Simple · Consistent")) continue;
 
   const kicker = (svg.match(/letter-spacing="6"[^>]*>([^<]+)</) || [])[1];
   if (!kicker) continue;
 
+  // Newer batches use x=170 for step labels; skip anything else (e.g. the
+  // two-column Morning/Night template).
   const rawSteps = [
-    ...svg.matchAll(/<text x="180"[^>]*font-size="36"[^>]*>([^<]*)<\/text>/g),
+    ...svg.matchAll(/<text x="170"[^>]*font-size="36"[^>]*>([^<]*)<\/text>/g),
   ].map((m) => m[1]);
   if (!rawSteps.length) continue;
 
