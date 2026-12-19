@@ -15,8 +15,10 @@
  * Two-column charts (Morning/Night) are left untouched.
  *
  * Charts from newer content batches arrive in a simpler single-column
- * template (steps at x=170, plain "theskinchart.com" footer). Those get the
- * same branded layout so every chart matches.
+ * template (steps at x=170, plain "theskinchart.com" footer) or as compact
+ * 800x1000 cards (numbered rows at x=65, no kicker). Those get the same
+ * branded layout so every chart matches; compact cards take their kicker
+ * from the post's category.
  *
  * Run: node scripts/relayout-charts.mjs
  */
@@ -28,12 +30,22 @@ import sharp from "sharp";
 const postsDir = path.join(process.cwd(), "content", "posts");
 const chartsDir = path.join(process.cwd(), "public", "charts");
 
+const CATEGORY_KICKERS = {
+  "skincare-routine": "SKINCARE ROUTINE",
+  "korean-skincare": "KOREAN SKINCARE",
+  "skin-concerns": "SKIN CONCERNS",
+  "hair-care": "HAIR CARE",
+  "body-care-glow-up": "BODY CARE & GLOW-UP",
+  "makeup-beauty": "MAKEUP & BEAUTY",
+};
+
 const postByChart = new Map();
 for (const file of fs.readdirSync(postsDir).filter((f) => /\.mdx?$/.test(f))) {
   const { data, content } = matter(fs.readFileSync(path.join(postsDir, file), "utf8"));
   if (!data.chartImage) continue;
   postByChart.set(path.basename(String(data.chartImage)), {
     title: String(data.title ?? "").trim(),
+    category: String(data.category ?? ""),
     headings: [...content.matchAll(/^###\s+(.+)$/gm)].map((m) =>
       m[1].trim().replace(/^\d+[.)]\s*/, ""),
     ),
@@ -138,18 +150,31 @@ for (const file of fs.readdirSync(chartsDir).filter((f) => f.endsWith(".svg"))) 
   // Already branded, or a two-column Morning/Night chart — nothing to do.
   if (svg.includes("Gentle · Simple · Consistent")) continue;
 
-  const kicker = (svg.match(/letter-spacing="6"[^>]*>([^<]+)</) || [])[1];
-  if (!kicker) continue;
-
-  // Newer batches use x=170 for step labels; skip anything else (e.g. the
-  // two-column Morning/Night template). Step font size varies by batch
-  // (33–36px), so accept any size in that range.
-  const rawSteps = [
-    ...svg.matchAll(/<text x="170"[^>]*font-size="3[0-9]"[^>]*>([^<]*)<\/text>/g),
-  ].map((m) => m[1]);
-  if (!rawSteps.length) continue;
-
   const post = postByChart.get(file);
+  let kicker = (svg.match(/letter-spacing="6"[^>]*>([^<]+)</) || [])[1];
+  let rawSteps;
+
+  if (kicker) {
+    // Newer batches use x=170 for step labels; skip anything else (e.g. the
+    // two-column Morning/Night template). Step font size varies by batch
+    // (33–36px), so accept any size in that range.
+    rawSteps = [
+      ...svg.matchAll(/<text x="170"[^>]*font-size="3[0-9]"[^>]*>([^<]*)<\/text>/g),
+    ].map((m) => m[1]);
+  } else {
+    // Search batches arrive as compact 800x1000 cards: title at x=40 and
+    // numbered step rows at x=65, with no kicker or footer. Rebuild them in
+    // the branded 1000x1500 template using the post's category as kicker.
+    const compactTitle = (
+      svg.match(/<text x="40" y="70"[^>]*>([^<]+)<\/text>/) || []
+    )[1];
+    if (!compactTitle) continue;
+    rawSteps = [
+      ...svg.matchAll(/<text x="65"[^>]*>([^<]*)<\/text>/g),
+    ].map((m) => m[1].replace(/^\d+[.)]\s*/, ""));
+    kicker = escapeXml(CATEGORY_KICKERS[post?.category] ?? "SKINCARE ROUTINE");
+  }
+  if (!rawSteps.length) continue;
 
   // Full post title without the trailing "(Chart)" style suffix.
   const title = (post?.title ?? "")
