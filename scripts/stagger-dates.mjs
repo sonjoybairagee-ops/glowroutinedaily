@@ -3,7 +3,7 @@
  *
  * Every post originally shipped with nearly the same December date, which
  * makes the sitemap look like a bulk dump and hides the publishing cadence.
- * This assigns evenly spaced dates from 2026-06-27 to 2026-12-14, keeping the
+ * This assigns evenly spaced dates from 2026-06-27 to 2026-12-19, keeping the
  * existing publish order (ties broken alphabetically), and stamps a real
  * `updated` date on the posts whose content/charts were revised last.
  *
@@ -19,7 +19,7 @@ import path from "node:path";
 
 const postsDir = path.join(process.cwd(), "content", "posts");
 const START = new Date("2026-06-27T00:00:00Z");
-const END = new Date("2026-12-14T00:00:00Z");
+const END = new Date("2026-12-19T00:00:00Z");
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 const UPDATED_ON = "2026-12-14";

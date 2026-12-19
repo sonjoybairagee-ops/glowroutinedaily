@@ -142,9 +142,10 @@ for (const file of fs.readdirSync(chartsDir).filter((f) => f.endsWith(".svg"))) 
   if (!kicker) continue;
 
   // Newer batches use x=170 for step labels; skip anything else (e.g. the
-  // two-column Morning/Night template).
+  // two-column Morning/Night template). Step font size varies by batch
+  // (33–36px), so accept any size in that range.
   const rawSteps = [
-    ...svg.matchAll(/<text x="170"[^>]*font-size="36"[^>]*>([^<]*)<\/text>/g),
+    ...svg.matchAll(/<text x="170"[^>]*font-size="3[0-9]"[^>]*>([^<]*)<\/text>/g),
   ].map((m) => m[1]);
   if (!rawSteps.length) continue;
 
