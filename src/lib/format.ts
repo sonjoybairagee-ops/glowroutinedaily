@@ -16,6 +16,8 @@ export interface PostMeta {
   keywords: string[];
   /** Optional chart image path under /public, e.g. /charts/oily-skin-routine.svg */
   chartImage?: string;
+  /** Optional 1200x630 cover image path under /public, e.g. /images/<slug>.jpg */
+  coverImage?: string;
   /** Keyword-rich description used for Pinterest rich pins */
   pinterestDescription?: string;
   faq?: FaqItem[];

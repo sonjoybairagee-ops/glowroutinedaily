@@ -47,6 +47,14 @@ for (const file of files) {
       errors++;
     }
   }
+
+  if (data.coverImage) {
+    const rel = String(data.coverImage).replace(/^\//, "");
+    if (!fs.existsSync(path.join(publicDir, rel))) {
+      console.error(`[${file}] Missing coverImage file: public/${rel}`);
+      errors++;
+    }
+  }
 }
 
 if (errors > 0) {

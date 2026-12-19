@@ -233,6 +233,22 @@ export default async function PostPage({
         ) : null}
       </nav>
 
+      {post.coverImage ? (
+        <figure className="mt-5 overflow-hidden rounded-3xl border border-blush/50 bg-white shadow-sm">
+          {/* Plain <img>: static export, no image optimizer needed. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={post.coverImage}
+            alt={`${post.title} — cover`}
+            width={1200}
+            height={630}
+            loading="eager"
+            fetchPriority="high"
+            className="aspect-[1200/630] w-full object-cover"
+          />
+        </figure>
+      ) : null}
+
       <h1 className="mt-4 font-display text-3xl font-semibold leading-tight text-ink sm:text-4xl">
         {post.title}
       </h1>

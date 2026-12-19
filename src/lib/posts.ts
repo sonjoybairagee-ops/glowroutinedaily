@@ -38,6 +38,7 @@ function parsePost(fileName: string): Post {
     category: String(data.category ?? "skincare-routine"),
     keywords: Array.isArray(data.keywords) ? data.keywords.map(String) : [],
     chartImage: data.chartImage ? String(data.chartImage) : undefined,
+    coverImage: data.coverImage ? String(data.coverImage) : undefined,
     pinterestDescription: data.pinterestDescription
       ? String(data.pinterestDescription)
       : undefined,
