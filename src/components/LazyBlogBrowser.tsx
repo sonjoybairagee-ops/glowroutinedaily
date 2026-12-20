@@ -24,6 +24,8 @@ const BlogBrowser = dynamic(() => import("@/components/BlogBrowser"), {
 export default function LazyBlogBrowser({
   posts,
   pillars,
+  indexUrl,
+  totalCount,
   showCategoryFilter,
   showSavedFilter,
   popularSearches,
@@ -31,6 +33,8 @@ export default function LazyBlogBrowser({
 }: {
   posts: PostMeta[];
   pillars: Pillar[];
+  indexUrl?: string;
+  totalCount?: number;
   showCategoryFilter?: boolean;
   showSavedFilter?: boolean;
   popularSearches?: PopularSearch[];
@@ -40,6 +44,8 @@ export default function LazyBlogBrowser({
     <BlogBrowser
       posts={posts}
       pillars={pillars}
+      indexUrl={indexUrl}
+      totalCount={totalCount}
       showCategoryFilter={showCategoryFilter}
       showSavedFilter={showSavedFilter}
       popularSearches={popularSearches}

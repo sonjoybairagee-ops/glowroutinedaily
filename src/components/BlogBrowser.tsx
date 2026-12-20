@@ -14,6 +14,10 @@ import type { Pillar } from "@/lib/site";
 interface BlogBrowserProps {
   posts: PostMeta[];
   pillars: Pillar[];
+  /** Optional build-time JSON index URL (e.g. /search-index.json) for full-site search when SSR only passes a slice. */
+  indexUrl?: string;
+  /** Optional total post count to display before the full JSON index finishes loading. */
+  totalCount?: number;
   /** Hide the category/saved filter row (used on category pages). */
   showCategoryFilter?: boolean;
   showSavedFilter?: boolean;
@@ -27,16 +31,41 @@ type ViewMode = "grid" | "list";
 export default function BlogBrowser({
   posts,
   pillars,
+  indexUrl,
+  totalCount,
   showCategoryFilter = true,
   showSavedFilter = true,
   popularSearches = POPULAR_SEARCHES,
   searchAllHref,
 }: BlogBrowserProps) {
+  const [allPosts, setAllPosts] = useState<PostMeta[]>(posts);
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [view, setView] = useState<ViewMode>("grid");
   const [urlReady, setUrlReady] = useState(false);
   const savedSlugs = useSavedSlugs();
+
+  useEffect(() => {
+    setAllPosts(posts);
+  }, [posts]);
+
+  useEffect(() => {
+    if (!indexUrl) return;
+    let cancelled = false;
+    fetch(indexUrl)
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: PostMeta[] | null) => {
+        if (!cancelled && Array.isArray(data) && data.length > 0) {
+          setAllPosts(data);
+        }
+      })
+      .catch(() => {
+        // Fallback to SSR posts if index fetch fails
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [indexUrl]);
 
   // Static export: read ?q= from the URL after hydration, then keep it in sync
   // so search results can be shared or bookmarked. The full post list is still
@@ -66,14 +95,16 @@ export default function BlogBrowser({
   }, [query, urlReady]);
 
   const filtered = useMemo(() => {
-    let list = posts;
+    let list = allPosts;
     if (activeCategory === "saved") {
       list = list.filter((post) => savedSlugs.includes(post.slug));
     } else if (activeCategory !== "all") {
       list = list.filter((post) => post.category === activeCategory);
     }
     return searchPosts(list, query);
-  }, [posts, query, activeCategory, savedSlugs]);
+  }, [allPosts, query, activeCategory, savedSlugs]);
+
+  const totalPostsCount = totalCount ?? allPosts.length;
 
   const trimmedQuery = query.trim();
   const showFilterRow = showCategoryFilter || showSavedFilter;
@@ -107,8 +138,8 @@ export default function BlogBrowser({
           <p className="text-xs font-medium text-ink/55" aria-live="polite">
             {trimmedQuery
               ? `${filtered.length} result${filtered.length === 1 ? "" : "s"} for “${trimmedQuery}”`
-              : `Showing ${filtered.length} of ${posts.length} ${
-                  posts.length === 1 ? "routine" : "routines"
+              : `Showing ${filtered.length} of ${totalPostsCount} ${
+                  totalPostsCount === 1 ? "routine" : "routines"
                 }`}
           </p>
           <div
