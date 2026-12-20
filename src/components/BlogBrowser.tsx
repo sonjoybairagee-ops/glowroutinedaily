@@ -26,6 +26,15 @@ interface BlogBrowserProps {
   searchAllHref?: string;
 }
 
+const CHIP_LABELS: Record<string, string> = {
+  "skincare-routine": "Skincare by Skin Type",
+  "korean-skincare": "Korean Skincare",
+  "skin-concerns": "Dark Spots & Barrier",
+  "hair-care": "Hair Care",
+  "body-care-glow-up": "Body & Glow-Up",
+  "makeup-beauty": "Makeup & Beauty",
+};
+
 type ViewMode = "grid" | "list";
 
 export default function BlogBrowser({
@@ -67,19 +76,24 @@ export default function BlogBrowser({
     };
   }, [indexUrl]);
 
-  // Static export: read ?q= from the URL after hydration, then keep it in sync
-  // so search results can be shared or bookmarked. The full post list is still
-  // in the prerendered HTML for search engines.
+  // Static export: read ?q= and ?cat= from the URL after hydration, then keep
+  // them in sync so search/filter results can be shared and work with Back.
   useEffect(() => {
     const syncFromUrl = () => {
       const params = new URLSearchParams(window.location.search);
       setQuery(params.get("q") ?? "");
+      const cat = params.get("cat") ?? "all";
+      const validCat =
+        cat === "all" ||
+        cat === "saved" ||
+        pillars.some((p) => p.slug === cat);
+      setActiveCategory(validCat ? cat : "all");
     };
     syncFromUrl();
     setUrlReady(true);
     window.addEventListener("popstate", syncFromUrl);
     return () => window.removeEventListener("popstate", syncFromUrl);
-  }, []);
+  }, [pillars]);
 
   useEffect(() => {
     if (!urlReady) return;
@@ -93,6 +107,19 @@ export default function BlogBrowser({
       `${url.pathname}${url.search}${url.hash}`,
     );
   }, [query, urlReady]);
+
+  function selectCategory(nextCat: string) {
+    setActiveCategory(nextCat);
+    if (typeof window === "undefined") return;
+    const url = new URL(window.location.href);
+    if (nextCat === "all") url.searchParams.delete("cat");
+    else url.searchParams.set("cat", nextCat);
+    window.history.pushState(
+      null,
+      "",
+      `${url.pathname}${url.search}${url.hash}`,
+    );
+  }
 
   const filtered = useMemo(() => {
     let list = allPosts;
@@ -111,121 +138,123 @@ export default function BlogBrowser({
 
   return (
     <div>
-      <div className="mt-6 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <label className="relative block w-full sm:max-w-md">
-          <span className="sr-only">Search routines</span>
-          <SearchIcon className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/40" />
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search: dry skin treatment, dark spots, hair growth..."
-            className="w-full rounded-full border border-blush/60 bg-white py-2.5 pl-10 pr-10 text-sm text-ink placeholder:text-ink/45 focus:border-rose focus:outline-none focus:ring-2 focus:ring-rose/20"
-          />
-          {query ? (
-            <button
-              type="button"
-              onClick={() => setQuery("")}
-              aria-label="Clear search"
-              className="absolute right-3 top-1/2 flex h-6 w-6 -translate-y-1/2 items-center justify-center rounded-full text-ink/45 transition hover:bg-blush/30 hover:text-ink"
-            >
-              ×
-            </button>
-          ) : null}
-        </label>
+      <div className="sticky top-[57px] z-30 -mx-4 border-b border-blush/30 bg-cream/95 px-4 py-3 backdrop-blur sm:static sm:mx-0 sm:border-b-0 sm:bg-transparent sm:p-0 sm:backdrop-blur-none">
+        <div className="flex flex-col gap-3 sm:mt-6 sm:flex-row sm:items-center sm:justify-between">
+          <label className="relative block w-full sm:max-w-md">
+            <span className="sr-only">Search routines</span>
+            <SearchIcon className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/40" />
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search: dry skin treatment, dark spots, hair growth..."
+              className="min-h-[44px] w-full rounded-full border border-blush/60 bg-white py-2.5 pl-10 pr-11 text-sm text-ink placeholder:text-ink/45 focus:border-rose focus:outline-none focus:ring-2 focus:ring-rose/20"
+            />
+            {query ? (
+              <button
+                type="button"
+                onClick={() => setQuery("")}
+                aria-label="Clear search"
+                className="absolute right-2 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full text-ink/45 transition hover:bg-blush/30 hover:text-ink"
+              >
+                ×
+              </button>
+            ) : null}
+          </label>
 
-        <div className="flex items-center justify-between gap-3 sm:justify-end">
-          <p className="text-xs font-medium text-ink/55" aria-live="polite">
-            {trimmedQuery
-              ? `${filtered.length} result${filtered.length === 1 ? "" : "s"} for “${trimmedQuery}”`
-              : `Showing ${filtered.length} of ${totalPostsCount} ${
-                  totalPostsCount === 1 ? "routine" : "routines"
+          <div className="flex items-center justify-between gap-3 sm:justify-end">
+            <p className="text-xs font-medium text-ink/55" aria-live="polite">
+              {trimmedQuery
+                ? `${filtered.length} result${filtered.length === 1 ? "" : "s"} for “${trimmedQuery}”`
+                : `Showing ${filtered.length} of ${totalPostsCount} ${
+                    totalPostsCount === 1 ? "routine" : "routines"
+                  }`}
+            </p>
+            <div
+              role="group"
+              aria-label="Result view"
+              className="flex items-center gap-1 rounded-full border border-blush/60 bg-white p-1"
+            >
+              <button
+                type="button"
+                onClick={() => setView("grid")}
+                aria-pressed={view === "grid"}
+                className={`min-h-[36px] rounded-full px-3 py-1 text-xs font-medium transition ${
+                  view === "grid"
+                    ? "bg-rose text-white"
+                    : "text-ink/65 hover:bg-blush/25"
                 }`}
-          </p>
-          <div
-            role="group"
-            aria-label="Result view"
-            className="flex items-center gap-1 rounded-full border border-blush/60 bg-white p-1"
-          >
-            <button
-              type="button"
-              onClick={() => setView("grid")}
-              aria-pressed={view === "grid"}
-              className={`rounded-full px-2.5 py-1 text-xs font-medium transition ${
-                view === "grid"
-                  ? "bg-rose text-white"
-                  : "text-ink/65 hover:bg-blush/25"
-              }`}
-            >
-              Grid
-            </button>
-            <button
-              type="button"
-              onClick={() => setView("list")}
-              aria-pressed={view === "list"}
-              className={`rounded-full px-2.5 py-1 text-xs font-medium transition ${
-                view === "list"
-                  ? "bg-rose text-white"
-                  : "text-ink/65 hover:bg-blush/25"
-              }`}
-            >
-              List
-            </button>
+              >
+                Grid
+              </button>
+              <button
+                type="button"
+                onClick={() => setView("list")}
+                aria-pressed={view === "list"}
+                className={`min-h-[36px] rounded-full px-3 py-1 text-xs font-medium transition ${
+                  view === "list"
+                    ? "bg-rose text-white"
+                    : "text-ink/65 hover:bg-blush/25"
+                }`}
+              >
+                List
+              </button>
+            </div>
           </div>
         </div>
-      </div>
 
-      {showFilterRow ? (
-        <nav
-          aria-label="Filter by category"
-          className="mt-4 flex flex-wrap gap-2"
-        >
-          {showCategoryFilter ? (
-            <button
-              type="button"
-              onClick={() => setActiveCategory("all")}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-sm transition ${
-                activeCategory === "all"
-                  ? "border-rose bg-rose text-white"
-                  : "border-blush/60 bg-white text-ink/80 hover:bg-blush/25"
-              }`}
-            >
-              All
-            </button>
-          ) : null}
-          {showSavedFilter ? (
-            <button
-              type="button"
-              onClick={() => setActiveCategory("saved")}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-sm transition ${
-                activeCategory === "saved"
-                  ? "border-rose bg-rose text-white"
-                  : "border-blush/60 bg-white text-ink/80 hover:bg-blush/25"
-              }`}
-            >
-              <HeartIcon filled className="h-3.5 w-3.5" />
-              Saved ({savedSlugs.length})
-            </button>
-          ) : null}
-          {showCategoryFilter
-            ? pillars.map((pillar) => (
-                <button
-                  key={pillar.slug}
-                  type="button"
-                  onClick={() => setActiveCategory(pillar.slug)}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-4 py-1.5 text-sm transition ${
-                    activeCategory === pillar.slug
-                      ? "border-rose bg-rose text-white"
-                      : "border-blush/60 bg-white text-ink/80 hover:bg-blush/25"
-                  }`}
-                >
-                  <PillarIcon slug={pillar.slug} className="h-4 w-4" />
-                  {pillar.name}
-                </button>
-              ))
-            : null}
-        </nav>
-      ) : null}
+        {showFilterRow ? (
+          <nav
+            aria-label="Filter by category"
+            className="mt-3 flex gap-2 overflow-x-auto pb-1 sm:mt-4 sm:flex-wrap sm:overflow-visible sm:pb-0"
+          >
+            {showCategoryFilter ? (
+              <button
+                type="button"
+                onClick={() => selectCategory("all")}
+                className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border px-4 py-2 text-sm transition ${
+                  activeCategory === "all"
+                    ? "border-rose bg-rose text-white"
+                    : "border-blush/60 bg-white text-ink/80 hover:bg-blush/25"
+                }`}
+              >
+                All
+              </button>
+            ) : null}
+            {showCategoryFilter
+              ? pillars.map((pillar) => (
+                  <button
+                    key={pillar.slug}
+                    type="button"
+                    onClick={() => selectCategory(pillar.slug)}
+                    className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border px-4 py-2 text-sm transition ${
+                      activeCategory === pillar.slug
+                        ? "border-rose bg-rose text-white"
+                        : "border-blush/60 bg-white text-ink/80 hover:bg-blush/25"
+                    }`}
+                  >
+                    <PillarIcon slug={pillar.slug} className="h-4 w-4" />
+                    {CHIP_LABELS[pillar.slug] ?? pillar.name}
+                  </button>
+                ))
+              : null}
+            {showSavedFilter ? (
+              <button
+                type="button"
+                onClick={() => selectCategory("saved")}
+                className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full border px-4 py-2 text-sm transition ${
+                  activeCategory === "saved"
+                    ? "border-rose bg-rose text-white"
+                    : "border-blush/60 bg-white text-ink/80 hover:bg-blush/25"
+                }`}
+              >
+                <HeartIcon filled className="h-3.5 w-3.5" />
+                Saved ({savedSlugs.length})
+              </button>
+            ) : null}
+          </nav>
+        ) : null}
+      </div>
 
       {popularSearches.length ? (
         <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
@@ -278,7 +307,7 @@ export default function BlogBrowser({
                 key={item.query}
                 type="button"
                 onClick={() => {
-                  setActiveCategory("all");
+                  selectCategory("all");
                   setQuery(item.query);
                 }}
                 className="rounded-full border border-blush/60 bg-white px-3 py-1.5 text-xs font-medium text-ink/70 transition hover:border-rose/40 hover:text-rose"
@@ -291,9 +320,9 @@ export default function BlogBrowser({
             type="button"
             onClick={() => {
               setQuery("");
-              setActiveCategory("all");
+              selectCategory("all");
             }}
-            className="mt-5 rounded-full border border-blush bg-white px-5 py-2 text-sm font-medium text-rose transition hover:bg-blush/20"
+            className="mt-5 min-h-[44px] rounded-full border border-blush bg-white px-5 py-2 text-sm font-medium text-rose transition hover:bg-blush/20"
           >
             Clear filters
           </button>
