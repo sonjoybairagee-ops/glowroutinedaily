@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import PostCard from "@/components/PostCard";
+import LazyBlogBrowser from "@/components/LazyBlogBrowser";
 import PillarIcon from "@/components/PillarIcon";
 import { getPostsByCategory } from "@/lib/posts";
 import { PILLARS, SITE_URL, pillarBySlug } from "@/lib/site";
@@ -118,13 +118,21 @@ export default async function CategoryPage({
         {pillar.name}
       </h1>
       <p className="mt-3 max-w-2xl text-ink/70">{pillar.description}</p>
+      <p className="mt-2 text-sm text-ink/60">
+        Looking for a different concern?{" "}
+        <Link href="/blog" className="font-medium text-rose hover:underline">
+          Search all routines →
+        </Link>
+      </p>
 
       {posts.length ? (
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {posts.map((post) => (
-            <PostCard key={post.slug} post={post} />
-          ))}
-        </div>
+        <LazyBlogBrowser
+          posts={posts}
+          pillars={PILLARS}
+          showCategoryFilter={false}
+          showSavedFilter={false}
+          searchAllHref="/blog"
+        />
       ) : (
         <p className="mt-10 rounded-3xl border border-dashed border-blush bg-white/60 px-6 py-10 text-center text-ink/70">
           Routines for this category are coming soon.

@@ -3,8 +3,9 @@ import HeroSlider from "@/components/HeroSlider";
 import PillarIcon from "@/components/PillarIcon";
 import PinterestCta from "@/components/PinterestCta";
 import PostCard from "@/components/PostCard";
-import { CheckIcon } from "@/components/icons";
+import { CheckIcon, SearchIcon } from "@/components/icons";
 import { getAllPosts } from "@/lib/posts";
+import { POPULAR_SEARCHES } from "@/lib/search";
 import { PILLARS, SITE_NAME } from "@/lib/site";
 
 export default function HomePage() {
@@ -105,6 +106,67 @@ export default function HomePage() {
       </section>
 
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
+        <section
+          aria-label="Find a routine"
+          className="mt-8 rounded-3xl border border-blush/50 bg-white/80 p-5 shadow-sm sm:p-6"
+        >
+          <div className="grid gap-5 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-5">
+              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-sage-deep">
+                Find it fast
+              </p>
+              <h2 className="mt-2 font-display text-2xl font-semibold text-ink">
+                Search all {posts.length} routines
+              </h2>
+              <p className="mt-1 text-sm leading-relaxed text-ink/65">
+                Type a concern, skin type or step — for example{" "}
+                <span className="font-medium text-ink/80">
+                  “dry skin treatment”
+                </span>
+                .
+              </p>
+            </div>
+
+            <form
+              action="/blog"
+              method="get"
+              role="search"
+              className="lg:col-span-7"
+            >
+              <div className="flex gap-2">
+                <label className="relative block flex-1">
+                  <span className="sr-only">Search routines</span>
+                  <SearchIcon className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-ink/40" />
+                  <input
+                    type="search"
+                    name="q"
+                    placeholder="Search: dry skin treatment, dark spots, hair growth..."
+                    className="w-full rounded-full border border-blush/60 bg-white py-2.5 pl-10 pr-4 text-sm text-ink placeholder:text-ink/45 focus:border-rose focus:outline-none focus:ring-2 focus:ring-rose/20"
+                  />
+                </label>
+                <button
+                  type="submit"
+                  className="rounded-full bg-rose px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-rose/90"
+                >
+                  Search
+                </button>
+              </div>
+              <div className="mt-3 flex flex-wrap items-center gap-2 text-xs">
+                <span className="font-medium text-ink/45">Popular:</span>
+                {POPULAR_SEARCHES.map((item) => (
+                  <Link
+                    key={item.query}
+                    href={`/blog?q=${encodeURIComponent(item.query)}`}
+                    className="rounded-full border border-blush/50 bg-white/70 px-3 py-1 text-ink/65 transition hover:border-rose/40 hover:text-rose"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
+            </form>
+          </div>
+        </section>
+
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3 rounded-2xl border border-blush/40 bg-white/70 px-4 py-3 sm:justify-between">
           <p className="text-sm text-ink/70">
             New routine charts every week — save them on Pinterest.
