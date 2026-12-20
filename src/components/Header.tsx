@@ -50,7 +50,7 @@ export default function Header() {
         <Link
           href="/"
           onClick={() => setOpen(false)}
-          className="flex items-center gap-2.5"
+          className="flex shrink-0 items-center gap-2.5 whitespace-nowrap"
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
@@ -58,19 +58,19 @@ export default function Header() {
             alt=""
             width={32}
             height={32}
-            className="h-8 w-8 object-contain"
+            className="h-8 w-8 shrink-0 object-contain"
           />
-          <span className="font-display text-lg font-semibold tracking-tight text-ink sm:text-xl">
+          <span className="whitespace-nowrap font-display text-lg font-semibold tracking-tight text-ink sm:text-xl">
             {SITE_NAME}
           </span>
         </Link>
 
-        <nav className="hidden items-center gap-1.5 text-sm lg:flex">
+        <nav className="hidden items-center gap-1 text-[13px] lg:flex">
           {NAV.map((item) => (
             <Link
               key={item.href}
               href={item.href}
-              className={`rounded-full px-2.5 py-1.5 transition ${activeClass(item.href)}`}
+              className={`whitespace-nowrap rounded-full px-2.5 py-1.5 transition ${activeClass(item.href)}`}
             >
               {item.label}
             </Link>
@@ -78,7 +78,7 @@ export default function Header() {
           <Link
             href="/saved"
             aria-current={pathname === "/saved" ? "page" : undefined}
-            className={`inline-flex items-center rounded-full px-2.5 py-1.5 transition ${activeClass(
+            className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-full px-2.5 py-1.5 transition ${activeClass(
               "/saved",
             )}`}
           >

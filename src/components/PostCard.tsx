@@ -29,7 +29,9 @@ export default function PostCard({ post }: { post: PostMeta }) {
             height={750}
             loading="lazy"
             decoding="async"
-            className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+            className={`h-full w-full transition duration-500 group-hover:scale-[1.02] ${
+              post.coverImage ? "object-contain" : "object-cover object-top"
+            }`}
           />
         </Link>
       ) : null}

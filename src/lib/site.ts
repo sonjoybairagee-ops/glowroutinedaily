@@ -72,9 +72,9 @@ export function pillarBySlug(slug: string): Pillar | undefined {
 /** Curated slugs for the "Most loved charts" row on the homepage (missing slugs are skipped). */
 export const POPULAR_CHART_SLUGS: string[] = [
   "dry-skin-treatment-at-home",
-  "acne-prone-skin-routine",
+  "skincare-routine-for-acne-prone-skin",
   "azelaic-acid-for-beginners",
   "glass-skin-routine",
-  "hair-care-at-home",
+  "hair-care-routine-at-home",
   "sunscreen-guide-chart",
 ];
