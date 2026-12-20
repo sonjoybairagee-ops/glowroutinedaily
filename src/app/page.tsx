@@ -3,12 +3,21 @@ import HeroSlider from "@/components/HeroSlider";
 import LazyBlogBrowser from "@/components/LazyBlogBrowser";
 import PillarIcon from "@/components/PillarIcon";
 import PinterestCta from "@/components/PinterestCta";
+import PopularChartsRow from "@/components/PopularChartsRow";
 import { CheckIcon } from "@/components/icons";
+import type { PostMeta } from "@/lib/format";
 import { getAllPosts } from "@/lib/posts";
-import { PILLARS, SITE_NAME } from "@/lib/site";
+import { PILLARS, POPULAR_CHART_SLUGS, SITE_NAME } from "@/lib/site";
 
 export default function HomePage() {
   const posts = getAllPosts();
+  const postBySlug = new Map(posts.map((p) => [p.slug, p]));
+  const popularPosts: PostMeta[] = POPULAR_CHART_SLUGS.map((slug) =>
+    postBySlug.get(slug),
+  )
+    .filter((p): p is NonNullable<typeof p> => Boolean(p))
+    .map(({ content: _content, ...meta }) => meta);
+
   const initialPosts = posts
     .slice(0, 12)
     .map(({ content: _content, ...meta }) => meta);
@@ -113,6 +122,9 @@ export default function HomePage() {
           </p>
           <PinterestCta variant="hero" />
         </div>
+
+        {/* Most loved charts */}
+        <PopularChartsRow posts={popularPosts} />
 
         {/* All routines with live search & filter */}
         <section aria-label="Browse routines" className="mt-12">
