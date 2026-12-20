@@ -112,6 +112,9 @@ export default function RoutineChecklist({
   }, [doneCount, loaded, slug, streakKey, today, total]);
 
   const tabSteps = useMemo(() => steps[tab], [steps, tab]);
+  const tabDoneCount = done[tab].length;
+  const tabTotal = tabSteps.length;
+  const tabLabel = tab === "morning" ? "Morning" : "Night";
 
   function toggle(index: number) {
     setDone((prev) => {
@@ -145,7 +148,7 @@ export default function RoutineChecklist({
             Today&apos;s routine checklist
           </h2>
           <p className="mt-1 text-sm font-medium text-ink/70" aria-live="polite">
-            {doneCount}/{total} done today
+            {tabDoneCount}/{tabTotal} {tabLabel} done · {doneCount}/{total} total today
             {doneCount === total && total > 0 ? " — glow complete!" : ""}
           </p>
         </div>

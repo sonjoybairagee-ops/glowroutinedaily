@@ -117,12 +117,54 @@ export function getPostsByCategory(category: string): Post[] {
   return getAllPosts().filter((p) => p.category === category);
 }
 
-/** Up to `count` other posts, same category first — for internal linking. */
+const RELATED_STOP_WORDS = new Set([
+  "a", "an", "and", "at", "care", "chart", "for", "guide", "home",
+  "how", "in", "of", "on", "routine", "simple", "skin", "the", "to", "with",
+]);
+
+function significantWords(text: string): Set<string> {
+  return new Set(
+    text
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, " ")
+      .split(/\s+/)
+      .filter((w) => w.length > 2 && !RELATED_STOP_WORDS.has(w)),
+  );
+}
+
+/** Up to `count` related posts scored by shared keywords, topic words, and category. */
 export function getRelatedPosts(post: Post, count = 3): Post[] {
   const others = getAllPosts().filter((p) => p.slug !== post.slug);
-  const sameCategory = others.filter((p) => p.category === post.category);
-  const rest = others.filter((p) => p.category !== post.category);
-  return [...sameCategory, ...rest].slice(0, count);
+  const postKeywords = new Set(post.keywords.map((k) => k.toLowerCase().trim()));
+  const postWords = significantWords(`${post.title} ${post.slug.replace(/-/g, " ")}`);
+
+  return others
+    .map((candidate) => {
+      let score = candidate.category === post.category ? 5 : 0;
+
+      for (const kw of candidate.keywords) {
+        const norm = kw.toLowerCase().trim();
+        if (postKeywords.has(norm)) score += 4;
+      }
+
+      const candWords = significantWords(
+        `${candidate.title} ${candidate.slug.replace(/-/g, " ")}`,
+      );
+      for (const w of candWords) {
+        if (postWords.has(w)) score += 2;
+      }
+
+      return { candidate, score };
+    })
+    .sort((a, b) =>
+      b.score !== a.score
+        ? b.score - a.score
+        : a.candidate.date < b.candidate.date
+          ? 1
+          : -1,
+    )
+    .slice(0, count)
+    .map((item) => item.candidate);
 }
 
 /**

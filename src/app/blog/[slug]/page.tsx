@@ -253,6 +253,11 @@ export default async function PostPage({
         {post.title}
       </h1>
       <p className="mt-3 text-sm text-ink/60">
+        By{" "}
+        <Link href="/about" className="font-medium text-ink/80 hover:text-rose">
+          {SITE_NAME} Team
+        </Link>
+        {" · "}
         {formatDate(post.date)}
         {post.updated && post.updated !== post.date
           ? ` · Updated ${formatDate(post.updated)}`

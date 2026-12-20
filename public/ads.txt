@@ -1,0 +1,8 @@
+# ads.txt for theskinchart.com
+# Replace the placeholder publisher IDs below with your real approved IDs
+# before submitting for AdSense / Adsterra review.
+#
+# Google AdSense format:
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+#
+# Adsterra entries can be added below as provided in your Adsterra dashboard.

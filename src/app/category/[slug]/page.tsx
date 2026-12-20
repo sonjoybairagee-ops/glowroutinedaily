@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import LazyBlogBrowser from "@/components/LazyBlogBrowser";
+import BlogBrowser from "@/components/BlogBrowser";
 import PillarIcon from "@/components/PillarIcon";
 import { getPostsByCategory } from "@/lib/posts";
 import { PILLARS, SITE_URL, pillarBySlug } from "@/lib/site";
@@ -126,7 +126,7 @@ export default async function CategoryPage({
       </p>
 
       {posts.length ? (
-        <LazyBlogBrowser
+        <BlogBrowser
           posts={posts}
           pillars={PILLARS}
           showCategoryFilter={false}

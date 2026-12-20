@@ -1,6 +1,6 @@
 import Link from "next/link";
+import BlogBrowser from "@/components/BlogBrowser";
 import HeroSlider from "@/components/HeroSlider";
-import LazyBlogBrowser from "@/components/LazyBlogBrowser";
 import PillarIcon from "@/components/PillarIcon";
 import PinterestCta from "@/components/PinterestCta";
 import PopularChartsRow from "@/components/PopularChartsRow";
@@ -144,7 +144,7 @@ export default function HomePage() {
               Full archive →
             </Link>
           </div>
-          <LazyBlogBrowser
+          <BlogBrowser
             posts={initialPosts}
             pillars={PILLARS}
             indexUrl="/search-index.json"

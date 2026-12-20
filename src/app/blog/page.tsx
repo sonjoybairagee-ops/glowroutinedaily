@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import LazyBlogBrowser from "@/components/LazyBlogBrowser";
+import BlogBrowser from "@/components/BlogBrowser";
 import { getAllPosts } from "@/lib/posts";
 import { PILLARS, SITE_NAME } from "@/lib/site";
 
@@ -29,7 +29,7 @@ export default function BlogPage() {
         skin or hair type and follow the steps.
       </p>
 
-      <LazyBlogBrowser posts={posts} pillars={PILLARS} />
+      <BlogBrowser posts={posts} pillars={PILLARS} />
     </div>
   );
 }
