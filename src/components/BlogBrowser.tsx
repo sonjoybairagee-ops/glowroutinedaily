@@ -35,6 +35,8 @@ const CHIP_LABELS: Record<string, string> = {
   "makeup-beauty": "Makeup & Beauty",
 };
 
+const PAGE_SIZE = 12;
+
 type ViewMode = "grid" | "list";
 
 export default function BlogBrowser({
@@ -51,6 +53,7 @@ export default function BlogBrowser({
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [view, setView] = useState<ViewMode>("grid");
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [urlReady, setUrlReady] = useState(false);
   const savedSlugs = useSavedSlugs();
 
@@ -132,6 +135,12 @@ export default function BlogBrowser({
   }, [allPosts, query, activeCategory, savedSlugs]);
 
   const totalPostsCount = totalCount ?? allPosts.length;
+  const visiblePosts = filtered.slice(0, visibleCount);
+  const remainingCount = Math.max(0, filtered.length - visiblePosts.length);
+
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [query, activeCategory]);
 
   const trimmedQuery = query.trim();
   const showFilterRow = showCategoryFilter || showSavedFilter;
@@ -166,9 +175,9 @@ export default function BlogBrowser({
             <p className="text-xs font-medium text-ink/55" aria-live="polite">
               {trimmedQuery
                 ? `${filtered.length} result${filtered.length === 1 ? "" : "s"} for “${trimmedQuery}”`
-                : `Showing ${filtered.length} of ${totalPostsCount} ${
-                    totalPostsCount === 1 ? "routine" : "routines"
-                  }`}
+                : `Showing ${visiblePosts.length} of ${
+                    activeCategory === "all" ? totalPostsCount : filtered.length
+                  } ${totalPostsCount === 1 ? "routine" : "routines"}`}
             </p>
             <div
               role="group"
@@ -277,19 +286,33 @@ export default function BlogBrowser({
       ) : null}
 
       {filtered.length ? (
-        view === "list" ? (
-          <div className="mt-6 flex flex-col gap-3">
-            {filtered.map((post) => (
-              <PostRow key={post.slug} post={post} />
-            ))}
-          </div>
-        ) : (
-          <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {filtered.map((post) => (
-              <PostCard key={post.slug} post={post} />
-            ))}
-          </div>
-        )
+        <>
+          {view === "list" ? (
+            <div className="mt-6 flex flex-col gap-3">
+              {visiblePosts.map((post) => (
+                <PostRow key={post.slug} post={post} />
+              ))}
+            </div>
+          ) : (
+            <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {visiblePosts.map((post) => (
+                <PostCard key={post.slug} post={post} />
+              ))}
+            </div>
+          )}
+
+          {remainingCount > 0 ? (
+            <div className="mt-10 text-center">
+              <button
+                type="button"
+                onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
+                className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-blush bg-white px-7 py-2.5 text-sm font-semibold text-rose shadow-sm transition hover:-translate-y-0.5 hover:border-rose/50 hover:bg-blush/15"
+              >
+                Load more ({remainingCount} remaining)
+              </button>
+            </div>
+          ) : null}
+        </>
       ) : (
         <div className="mt-10 rounded-3xl border border-dashed border-blush bg-white/60 px-6 py-12 text-center">
           <p className="text-ink/75">
