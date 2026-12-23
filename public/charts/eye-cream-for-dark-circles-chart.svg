@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<rect width="1200" height="800" fill="#f8f2fc"/>
+<rect width="1200" height="150" fill="#4a3460"/>
+<circle cx="1080" cy="40" r="120" fill="#c4a4d6" opacity="0.45"/><circle cx="60" cy="760" r="90" fill="#c4a4d6" opacity="0.35"/>
+<text x="60" y="62" font-family="DejaVu Sans, Arial, sans-serif" font-size="38" font-weight="bold" fill="#ffffff">Eye Cream for Dark Circles Chart: What</text>
+<text x="60" y="106" font-family="DejaVu Sans, Arial, sans-serif" font-size="38" font-weight="bold" fill="#ffffff">Actually Helps</text>
+<text x="60" y="138" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" fill="#f8f2fc">Match the ingredient to the cause  •  The Skin Chart</text>
+<rect x="50" y="190" width="1100" height="74" rx="14" fill="#ffffff" stroke="#c4a4d6" stroke-width="1.5"/>
+<text x="75" y="224" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#4a3460">Brown / pigmented</text>
+<text x="75" y="250" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#4a3460">circles</text>
+<text x="450" y="224" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Vitamin C, niacinamide + daily sunscreen</text>
+<rect x="50" y="276" width="1100" height="74" rx="14" fill="#f8f2fc" stroke="#c4a4d6" stroke-width="1.5"/>
+<text x="75" y="310" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#4a3460">Blue-purple, thin skin</text>
+<text x="450" y="310" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Gentle retinol eye cream at night, slowly</text>
+<rect x="50" y="362" width="1100" height="74" rx="14" fill="#ffffff" stroke="#c4a4d6" stroke-width="1.5"/>
+<text x="75" y="396" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#4a3460">Puffy in the morning</text>
+<text x="450" y="396" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Caffeine eye cream + cold compress</text>
+<rect x="50" y="448" width="1100" height="74" rx="14" fill="#f8f2fc" stroke="#c4a4d6" stroke-width="1.5"/>
+<text x="75" y="482" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#4a3460">Dry, crepey texture</text>
+<text x="450" y="482" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Ceramide or peptide eye cream, AM + PM</text>
+<rect x="50" y="534" width="1100" height="74" rx="14" fill="#ffffff" stroke="#c4a4d6" stroke-width="1.5"/>
+<text x="75" y="568" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#4a3460">How much?</text>
+<text x="450" y="568" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">A rice-grain amount per eye</text>
+<rect x="50" y="620" width="1100" height="74" rx="14" fill="#f8f2fc" stroke="#c4a4d6" stroke-width="1.5"/>
+<text x="75" y="654" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#4a3460">Results timeline</text>
+<text x="450" y="654" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">6–12 weeks of consistent use</text>
+<text x="60" y="772" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" fill="#4a3460">theskinchart.com  •  Save this chart for your routine</text>
+</svg>

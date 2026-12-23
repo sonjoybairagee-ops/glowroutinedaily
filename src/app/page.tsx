@@ -58,18 +58,17 @@ export default function HomePage() {
             </p>
 
             <h1 className="mx-auto mt-6 max-w-xl font-display text-4xl font-semibold leading-[1.08] tracking-tight text-ink sm:text-5xl lg:mx-0 lg:text-[3.4rem]">
-              <span className="block">Simple routines.</span>
-              <span className="block">Clear charts.</span>
+              <span className="block">Skincare &amp; hair care</span>
               <span className="block">
-                A little <em className="font-normal italic text-rose">glow</em>,
+                routines in clear{" "}
+                <em className="font-normal italic text-rose">charts</em>.
               </span>
-              <span className="block">every day.</span>
             </h1>
 
             <p className="mx-auto mt-6 max-w-md text-base leading-relaxed text-ink/70 sm:text-lg lg:mx-0">
-              No 12-step confusion — just the right steps, in the right order,
-              for your skin and hair type. Pin the chart, print it, and follow
-              it at the mirror.
+              Step-by-step routine charts for dry, oily, acne-prone and
+              sensitive skin, Korean skincare and hair growth — pick your
+              concern, save the chart and follow it at the mirror.
             </p>
 
             <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">

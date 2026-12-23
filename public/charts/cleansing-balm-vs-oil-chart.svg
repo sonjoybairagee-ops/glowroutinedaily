@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<rect width="1200" height="800" fill="#fcf0f4"/>
+<rect width="1200" height="150" fill="#603040"/>
+<circle cx="1080" cy="40" r="120" fill="#e6a0b0" opacity="0.45"/><circle cx="60" cy="760" r="90" fill="#e6a0b0" opacity="0.35"/>
+<text x="60" y="62" font-family="DejaVu Sans, Arial, sans-serif" font-size="38" font-weight="bold" fill="#ffffff">Cleansing Balm vs Oil Chart: Which Melts</text>
+<text x="60" y="106" font-family="DejaVu Sans, Arial, sans-serif" font-size="38" font-weight="bold" fill="#ffffff">Makeup Better?</text>
+<text x="60" y="138" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" fill="#fcf0f4">Same job, different feel  •  The Skin Chart</text>
+<rect x="50" y="190" width="1100" height="74" rx="14" fill="#ffffff" stroke="#e6a0b0" stroke-width="1.5"/>
+<text x="75" y="224" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#603040">Texture</text>
+<text x="450" y="224" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Balm: solid that melts | Oil: liquid pump</text>
+<rect x="50" y="276" width="1100" height="74" rx="14" fill="#fcf0f4" stroke="#e6a0b0" stroke-width="1.5"/>
+<text x="75" y="310" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#603040">Best for dry skin</text>
+<text x="450" y="310" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Balm — richer, more cushioning</text>
+<rect x="50" y="362" width="1100" height="74" rx="14" fill="#ffffff" stroke="#e6a0b0" stroke-width="1.5"/>
+<text x="75" y="396" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#603040">Best for oily/acne-prone</text>
+<text x="450" y="396" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Oil — usually rinses cleaner</text>
+<rect x="50" y="448" width="1100" height="74" rx="14" fill="#fcf0f4" stroke="#e6a0b0" stroke-width="1.5"/>
+<text x="75" y="482" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#603040">Travel</text>
+<text x="450" y="482" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Balm — no leaks in your bag</text>
+<rect x="50" y="534" width="1100" height="74" rx="14" fill="#ffffff" stroke="#e6a0b0" stroke-width="1.5"/>
+<text x="75" y="568" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#603040">Waterproof makeup</text>
+<text x="450" y="568" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Both; balm grips mascara slightly better</text>
+<rect x="50" y="620" width="1100" height="74" rx="14" fill="#fcf0f4" stroke="#e6a0b0" stroke-width="1.5"/>
+<text x="75" y="654" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#603040">Must-do after</text>
+<text x="450" y="654" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Emulsify with water, then second cleanse</text>
+<text x="60" y="772" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" fill="#603040">theskinchart.com  •  Save this chart for your routine</text>
+</svg>

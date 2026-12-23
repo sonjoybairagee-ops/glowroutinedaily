@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<rect width="1200" height="800" fill="#e9f2ec"/>
+<circle cx="1120" cy="60" r="150" fill="#4d7c5f" opacity="0.16"/><circle cx="60" cy="760" r="130" fill="#4d7c5f" opacity="0.14"/>
+<rect x="36" y="36" width="1128" height="728" rx="36" fill="#ffffff" stroke="#4d7c5f" stroke-width="3"/>
+<text x="600" y="92" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" letter-spacing="5" fill="#4d7c5f">BODY CARE GLOW UP · THE SKIN CHART</text>
+<text x="600" y="148" text-anchor="middle" font-family="Georgia,serif" font-size="50" font-weight="bold" fill="#2f3a33">Cellulite Care Routine Chart</text>
+<text x="600" y="206" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" fill="#4d7c5f">What Helps, What Doesn&#x27;t</text>
+<circle cx="118" cy="251" r="21" fill="#4d7c5f"/><text x="118" y="260" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">1</text>
+<text x="158" y="260" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#2f3a33">Strength training 2-3x/week</text>
+<text x="545" y="260" font-family="Arial,sans-serif" font-size="25" fill="#2f3a33">Best long-term appearance support</text>
+<line x1="100" y1="290" x2="1100" y2="290" stroke="#4d7c5f" stroke-width="1" opacity="0.3"/>
+<circle cx="118" cy="323" r="21" fill="#4d7c5f"/><text x="118" y="332" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">2</text>
+<text x="158" y="332" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#2f3a33">Moisturizer daily</text>
+<text x="545" y="332" font-family="Arial,sans-serif" font-size="25" fill="#2f3a33">Plumper-looking, smoother-feeling skin</text>
+<line x1="100" y1="362" x2="1100" y2="362" stroke="#4d7c5f" stroke-width="1" opacity="0.3"/>
+<circle cx="118" cy="395" r="21" fill="#4d7c5f"/><text x="118" y="404" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">3</text>
+<text x="158" y="404" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#2f3a33">Massage / dry brushing</text>
+<text x="545" y="404" font-family="Arial,sans-serif" font-size="25" fill="#2f3a33">Temporary smoothing, hours not weeks</text>
+<line x1="100" y1="434" x2="1100" y2="434" stroke="#4d7c5f" stroke-width="1" opacity="0.3"/>
+<circle cx="118" cy="467" r="21" fill="#4d7c5f"/><text x="118" y="476" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">4</text>
+<text x="158" y="476" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#2f3a33">Caffeine cream</text>
+<text x="545" y="476" font-family="Arial,sans-serif" font-size="25" fill="#2f3a33">Short-term cosmetic tightening only</text>
+<line x1="100" y1="506" x2="1100" y2="506" stroke="#4d7c5f" stroke-width="1" opacity="0.3"/>
+<circle cx="118" cy="539" r="21" fill="#4d7c5f"/><text x="118" y="548" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">5</text>
+<text x="158" y="548" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#2f3a33">Self-tanner</text>
+<text x="545" y="548" font-family="Arial,sans-serif" font-size="25" fill="#2f3a33">Camouflages contrast for events</text>
+<line x1="100" y1="578" x2="1100" y2="578" stroke="#4d7c5f" stroke-width="1" opacity="0.3"/>
+<circle cx="118" cy="611" r="21" fill="#4d7c5f"/><text x="118" y="620" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">6</text>
+<text x="158" y="620" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#2f3a33">Wraps + detox teas</text>
+<text x="545" y="620" font-family="Arial,sans-serif" font-size="25" fill="#2f3a33">No lasting effect — skip</text>
+<text x="600" y="742" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" fill="#4d7c5f">theskinchart.com</text>
+</svg>

@@ -1,35 +1,36 @@
 import type { Metadata } from "next";
-import BlogBrowser from "@/components/BlogBrowser";
+import BlogArchive from "@/components/BlogArchive";
 import { getAllPosts } from "@/lib/posts";
-import { PILLARS, SITE_NAME } from "@/lib/site";
+import { getBlogTotalPages } from "@/lib/blog-pages";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
-export const metadata: Metadata = {
-  title: "All Skincare, Hair Care & Makeup Routines",
-  description:
-    "Browse every routine chart: skincare by skin type, Korean skincare, dark spots and barrier repair, hair growth routines, body care, glow-up checklists and beginner makeup charts.",
-  alternates: { canonical: "/blog" },
-  openGraph: {
-    title: `All Skincare, Hair Care & Makeup Routines | ${SITE_NAME}`,
-    description:
-      "Browse every routine chart: skincare by skin type, Korean skincare, dark spots and barrier repair, hair growth routines, body care, glow-up checklists and beginner makeup charts.",
-    url: "/blog",
-    images: [{ url: "/og-default.png", width: 1200, height: 630 }],
-  },
-};
+const TITLE = "All Skincare, Hair Care & Makeup Routines";
+const DESCRIPTION =
+  "Browse every routine chart: skincare by skin type, Korean skincare, dark spots, barrier repair, hair growth, body care, glow-up checklists and beginner makeup.";
+
+export function generateMetadata(): Metadata {
+  const totalPages = getBlogTotalPages(getAllPosts().length);
+  return {
+    title: TITLE,
+    description: DESCRIPTION,
+    alternates: { canonical: "/blog" },
+    openGraph: {
+      title: `${TITLE} | ${SITE_NAME}`,
+      description: DESCRIPTION,
+      url: "/blog",
+      images: [{ url: "/og-default.png", width: 1200, height: 630 }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${TITLE} | ${SITE_NAME}`,
+      description: DESCRIPTION,
+      images: ["/og-default.png"],
+    },
+    pagination:
+      totalPages > 1 ? { next: `${SITE_URL}/blog/page/2` } : undefined,
+  };
+}
 
 export default function BlogPage() {
-  const posts = getAllPosts().map(({ content: _content, ...meta }) => meta);
-  return (
-    <div className="mx-auto max-w-5xl px-4 py-12 sm:px-6">
-      <h1 className="font-display text-3xl font-semibold text-ink sm:text-4xl">
-        All routines
-      </h1>
-      <p className="mt-3 max-w-2xl text-ink/70">
-        Simple, chart-based skincare, hair care and makeup routines. Pick your
-        skin or hair type and follow the steps.
-      </p>
-
-      <BlogBrowser posts={posts} pillars={PILLARS} />
-    </div>
-  );
+  return <BlogArchive page={1} />;
 }

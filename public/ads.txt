@@ -1,8 +1,19 @@
 # ads.txt for theskinchart.com
-# Replace the placeholder publisher IDs below with your real approved IDs
-# before submitting for AdSense / Adsterra review.
 #
-# Google AdSense format:
+# Nothing below is active yet: every entry is commented out so the live file
+# contains no placeholder publisher IDs. When a network approves this site,
+# uncomment the matching line and replace the placeholder with the real ID
+# from that network's dashboard (never invent or copy an ID from another site).
+#
+# --- Google AdSense ---------------------------------------------------------
+# Format: <domain>, <publisher ID>, DIRECT, <TAG-ID>
+# Replace pub-0000000000000000 with your approved AdSense publisher ID.
 # google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
 #
-# Adsterra entries can be added below as provided in your Adsterra dashboard.
+# --- Adsterra ---------------------------------------------------------------
+# Adsterra does not use ads.txt for its standard placements. If your account
+# manager gives you an ads.txt line, paste it below exactly as provided, e.g.:
+# <exchange-domain>, <seller-account-id>, DIRECT, <tag-id>
+#
+# One record per line. Lines starting with # are comments and are ignored.
+# Verify the live file after deploy at https://theskinchart.com/ads.txt

@@ -6,6 +6,18 @@ export const metadata: Metadata = {
   title: "Contact",
   description: `Contact ${SITE_NAME} — routine requests, corrections and feedback.`,
   alternates: { canonical: "/contact" },
+  openGraph: {
+    title: `Contact | ${SITE_NAME}`,
+    description: `Contact ${SITE_NAME} — routine requests, corrections and feedback.`,
+    url: "/contact",
+    images: [{ url: "/og-default.png", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Contact | ${SITE_NAME}`,
+    description: `Contact ${SITE_NAME} — routine requests, corrections and feedback.`,
+    images: ["/og-default.png"],
+  },
 };
 
 export default function ContactPage() {

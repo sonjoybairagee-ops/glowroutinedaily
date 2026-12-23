@@ -183,10 +183,22 @@ export default async function PostPage({
     description: post.description,
     datePublished: post.date,
     dateModified: post.updated ?? post.date,
-    mainEntityOfPage: url,
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
     image: `${SITE_URL}/og/${post.slug}.png`,
-    author: { "@type": "Organization", name: SITE_NAME },
-    publisher: { "@type": "Organization", name: SITE_NAME },
+    author: {
+      "@type": "Organization",
+      name: `${SITE_NAME} Team`,
+      url: `${SITE_URL}/about`,
+    },
+    publisher: {
+      "@type": "Organization",
+      name: SITE_NAME,
+      url: SITE_URL,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_URL}/logo.png`,
+      },
+    },
     keywords: post.keywords.join(", "),
   };
 

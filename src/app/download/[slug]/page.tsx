@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import ShareActions from "@/components/ShareActions";
+import EmailCapture from "@/components/EmailCapture";
 import { chartPngPath } from "@/lib/format";
 import { getAllPosts, getPost } from "@/lib/posts";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
@@ -114,6 +115,15 @@ export default async function DownloadPage({
           showPrint
         />
       </div>
+
+      {/* Optional lead-magnet form (renders nothing until
+          NEXT_PUBLIC_NEWSLETTER_ENDPOINT is set). The chart download above is
+          never gated behind it. */}
+      <EmailCapture
+        source={`download:${post.slug}`}
+        compact
+        className="no-print mt-10 text-left"
+      />
 
       <p className="no-print mt-10 text-sm text-ink/60">
         New here? Read the full routine first:{" "}

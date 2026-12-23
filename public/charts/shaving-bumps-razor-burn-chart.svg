@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<rect width="1200" height="800" fill="#fcf6f0"/>
+<rect width="1200" height="150" fill="#583828"/>
+<circle cx="1080" cy="40" r="120" fill="#d8a882" opacity="0.45"/><circle cx="60" cy="760" r="90" fill="#d8a882" opacity="0.35"/>
+<text x="60" y="62" font-family="DejaVu Sans, Arial, sans-serif" font-size="38" font-weight="bold" fill="#ffffff">Razor Bumps + Burn Chart: Calm Shaving</text>
+<text x="60" y="106" font-family="DejaVu Sans, Arial, sans-serif" font-size="38" font-weight="bold" fill="#ffffff">Routine</text>
+<text x="60" y="138" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" fill="#fcf6f0">Shave calm, not close at any cost  •  The Skin Chart</text>
+<rect x="50" y="190" width="1100" height="74" rx="14" fill="#ffffff" stroke="#d8a882" stroke-width="1.5"/>
+<text x="75" y="224" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#583828">Day before</text>
+<text x="450" y="224" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Gentle exfoliation (chemical preferred)</text>
+<rect x="50" y="276" width="1100" height="74" rx="14" fill="#fcf6f0" stroke="#d8a882" stroke-width="1.5"/>
+<text x="75" y="310" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#583828">Pre-shave</text>
+<text x="450" y="310" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Warm water 2–3 minutes to soften hair</text>
+<rect x="50" y="362" width="1100" height="74" rx="14" fill="#ffffff" stroke="#d8a882" stroke-width="1.5"/>
+<text x="75" y="396" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#583828">Shave</text>
+<text x="450" y="396" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">With the grain, light pressure, rinse blade often</text>
+<rect x="50" y="448" width="1100" height="74" rx="14" fill="#fcf6f0" stroke="#d8a882" stroke-width="1.5"/>
+<text x="75" y="482" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#583828">Blade</text>
+<text x="450" y="482" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Clean, sharp; replace every 5–7 shaves</text>
+<rect x="50" y="534" width="1100" height="74" rx="14" fill="#ffffff" stroke="#d8a882" stroke-width="1.5"/>
+<text x="75" y="568" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#583828">Aftercare</text>
+<text x="450" y="568" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Rinse cool, pat dry, fragrance-free moisturizer</text>
+<rect x="50" y="620" width="1100" height="74" rx="14" fill="#fcf6f0" stroke="#d8a882" stroke-width="1.5"/>
+<text x="75" y="654" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#583828">Existing bumps</text>
+<text x="450" y="654" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Warm compress + salicylic acid; do not pick</text>
+<text x="60" y="772" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" fill="#583828">theskinchart.com  •  Save this chart for your routine</text>
+</svg>

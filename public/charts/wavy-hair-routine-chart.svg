@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<rect width="1200" height="800" fill="#e9f3f7"/>
+<circle cx="1120" cy="60" r="150" fill="#4a86a8" opacity="0.16"/><circle cx="60" cy="760" r="130" fill="#4a86a8" opacity="0.14"/>
+<rect x="36" y="36" width="1128" height="728" rx="36" fill="#ffffff" stroke="#4a86a8" stroke-width="3"/>
+<text x="600" y="92" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" letter-spacing="5" fill="#4a86a8">HAIR CARE · THE SKIN CHART</text>
+<text x="600" y="148" text-anchor="middle" font-family="Georgia,serif" font-size="50" font-weight="bold" fill="#2b3640">Wavy Hair Routine Chart</text>
+<text x="600" y="206" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" fill="#4a86a8">Definition Without Crunch</text>
+<circle cx="118" cy="251" r="21" fill="#4a86a8"/><text x="118" y="260" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">1</text>
+<text x="158" y="260" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#2b3640">Wash</text>
+<text x="545" y="260" font-family="Arial,sans-serif" font-size="25" fill="#2b3640">Gentle shampoo, light conditioner</text>
+<line x1="100" y1="290" x2="1100" y2="290" stroke="#4a86a8" stroke-width="1" opacity="0.3"/>
+<circle cx="118" cy="323" r="21" fill="#4a86a8"/><text x="118" y="332" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">2</text>
+<text x="158" y="332" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#2b3640">Leave-in</text>
+<text x="545" y="332" font-family="Arial,sans-serif" font-size="25" fill="#2b3640">Spray or pea-size, ends focus</text>
+<line x1="100" y1="362" x2="1100" y2="362" stroke="#4a86a8" stroke-width="1" opacity="0.3"/>
+<circle cx="118" cy="395" r="21" fill="#4a86a8"/><text x="118" y="404" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">3</text>
+<text x="158" y="404" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#2b3640">Hold</text>
+<text x="545" y="404" font-family="Arial,sans-serif" font-size="25" fill="#2b3640">Mousse for volume, gel for definition</text>
+<line x1="100" y1="434" x2="1100" y2="434" stroke="#4a86a8" stroke-width="1" opacity="0.3"/>
+<circle cx="118" cy="467" r="21" fill="#4a86a8"/><text x="118" y="476" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">4</text>
+<text x="158" y="476" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#2b3640">Apply</text>
+<text x="545" y="476" font-family="Arial,sans-serif" font-size="25" fill="#2b3640">Scrunch into wet hair, head flipped</text>
+<line x1="100" y1="506" x2="1100" y2="506" stroke="#4a86a8" stroke-width="1" opacity="0.3"/>
+<circle cx="118" cy="539" r="21" fill="#4a86a8"/><text x="118" y="548" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">5</text>
+<text x="158" y="548" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#2b3640">Dry</text>
+<text x="545" y="548" font-family="Arial,sans-serif" font-size="25" fill="#2b3640">Diffuse or air-dry, no touching</text>
+<line x1="100" y1="578" x2="1100" y2="578" stroke="#4a86a8" stroke-width="1" opacity="0.3"/>
+<circle cx="118" cy="611" r="21" fill="#4a86a8"/><text x="118" y="620" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">6</text>
+<text x="158" y="620" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#2b3640">Finish</text>
+<text x="545" y="620" font-family="Arial,sans-serif" font-size="25" fill="#2b3640">Scrunch out crunch, fluff roots</text>
+<text x="600" y="742" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" fill="#4a86a8">theskinchart.com</text>
+</svg>

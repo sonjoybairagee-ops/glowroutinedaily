@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<rect width="1200" height="800" fill="#f0f6fc"/>
+<rect width="1200" height="150" fill="#284878"/>
+<circle cx="1080" cy="40" r="120" fill="#96bee6" opacity="0.45"/><circle cx="60" cy="760" r="90" fill="#96bee6" opacity="0.35"/>
+<text x="60" y="62" font-family="DejaVu Sans, Arial, sans-serif" font-size="38" font-weight="bold" fill="#ffffff">Skincare for Flights Chart: Arrive Without</text>
+<text x="60" y="106" font-family="DejaVu Sans, Arial, sans-serif" font-size="38" font-weight="bold" fill="#ffffff">Dry, Tight Skin</text>
+<text x="60" y="138" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" fill="#f0f6fc">Land glowing, not flaky  •  The Skin Chart</text>
+<rect x="50" y="190" width="1100" height="74" rx="14" fill="#ffffff" stroke="#96bee6" stroke-width="1.5"/>
+<text x="75" y="224" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#284878">Night before</text>
+<text x="450" y="224" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Normal routine; skip strong acids/retinol</text>
+<rect x="50" y="276" width="1100" height="74" rx="14" fill="#f0f6fc" stroke="#96bee6" stroke-width="1.5"/>
+<text x="75" y="310" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#284878">Before boarding</text>
+<text x="450" y="310" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Hydrating serum + richer moisturizer + SPF (daytime)</text>
+<rect x="50" y="362" width="1100" height="74" rx="14" fill="#ffffff" stroke="#96bee6" stroke-width="1.5"/>
+<text x="75" y="396" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#284878">In flight</text>
+<text x="450" y="396" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Mist or pat water, reapply cream on long haul</text>
+<rect x="50" y="448" width="1100" height="74" rx="14" fill="#f0f6fc" stroke="#96bee6" stroke-width="1.5"/>
+<text x="75" y="482" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#284878">Avoid</text>
+<text x="450" y="482" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">New products, heavy makeup, alcohol-heavy drinks</text>
+<rect x="50" y="534" width="1100" height="74" rx="14" fill="#ffffff" stroke="#96bee6" stroke-width="1.5"/>
+<text x="75" y="568" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#284878">On landing</text>
+<text x="450" y="568" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Gentle cleanse, moisturizer, SPF if daytime</text>
+<rect x="50" y="620" width="1100" height="74" rx="14" fill="#f0f6fc" stroke="#96bee6" stroke-width="1.5"/>
+<text x="75" y="654" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#284878">Carry-on kit</text>
+<text x="450" y="654" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Mini cleanser, moisturizer, SPF, lip balm</text>
+<text x="60" y="772" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" fill="#284878">theskinchart.com  •  Save this chart for your routine</text>
+</svg>

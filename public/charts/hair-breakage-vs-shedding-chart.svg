@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<rect width="1200" height="800" fill="#f7ece3"/>
+<circle cx="1120" cy="60" r="150" fill="#b06a3b" opacity="0.16"/><circle cx="60" cy="760" r="130" fill="#b06a3b" opacity="0.14"/>
+<rect x="36" y="36" width="1128" height="728" rx="36" fill="#ffffff" stroke="#b06a3b" stroke-width="3"/>
+<text x="600" y="92" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" letter-spacing="5" fill="#b06a3b">HAIR CARE · THE SKIN CHART</text>
+<text x="600" y="148" text-anchor="middle" font-family="Georgia,serif" font-size="50" font-weight="bold" fill="#3a2f28">Hair Breakage vs Shedding</text>
+<text x="600" y="204" text-anchor="middle" font-family="Georgia,serif" font-size="50" font-weight="bold" fill="#3a2f28">Chart</text>
+<text x="600" y="262" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" fill="#b06a3b">Which One Is It?</text>
+<circle cx="118" cy="307" r="21" fill="#b06a3b"/><text x="118" y="316" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">1</text>
+<text x="158" y="316" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#3a2f28">White bulb at root end</text>
+<text x="545" y="316" font-family="Arial,sans-serif" font-size="25" fill="#3a2f28">Shedding — from follicle</text>
+<line x1="100" y1="346" x2="1100" y2="346" stroke="#b06a3b" stroke-width="1" opacity="0.3"/>
+<circle cx="118" cy="379" r="21" fill="#b06a3b"/><text x="118" y="388" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">2</text>
+<text x="158" y="388" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#3a2f28">Short piece, no bulb</text>
+<text x="545" y="388" font-family="Arial,sans-serif" font-size="25" fill="#3a2f28">Breakage — shaft snapped</text>
+<line x1="100" y1="418" x2="1100" y2="418" stroke="#b06a3b" stroke-width="1" opacity="0.3"/>
+<circle cx="118" cy="451" r="21" fill="#b06a3b"/><text x="118" y="460" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">3</text>
+<text x="158" y="460" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#3a2f28">50-100 hairs/day</text>
+<text x="545" y="460" font-family="Arial,sans-serif" font-size="25" fill="#3a2f28">Typical shedding range</text>
+<line x1="100" y1="490" x2="1100" y2="490" stroke="#b06a3b" stroke-width="1" opacity="0.3"/>
+<circle cx="118" cy="523" r="21" fill="#b06a3b"/><text x="118" y="532" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">4</text>
+<text x="158" y="532" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#3a2f28">Short flyaways, uneven ends</text>
+<text x="545" y="532" font-family="Arial,sans-serif" font-size="25" fill="#3a2f28">Breakage pattern</text>
+<line x1="100" y1="562" x2="1100" y2="562" stroke="#b06a3b" stroke-width="1" opacity="0.3"/>
+<circle cx="118" cy="595" r="21" fill="#b06a3b"/><text x="118" y="604" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">5</text>
+<text x="158" y="604" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#3a2f28">Sudden handfuls, weeks after</text>
+<text x="158" y="631" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#3a2f28">illness</text>
+<text x="545" y="604" font-family="Arial,sans-serif" font-size="25" fill="#3a2f28">Shedding — get advice</text>
+<line x1="100" y1="634" x2="1100" y2="634" stroke="#b06a3b" stroke-width="1" opacity="0.3"/>
+<circle cx="118" cy="667" r="21" fill="#b06a3b"/><text x="118" y="676" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">6</text>
+<text x="158" y="676" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#3a2f28">Bald patches / scalp symptoms</text>
+<text x="545" y="676" font-family="Arial,sans-serif" font-size="25" fill="#3a2f28">See a clinician promptly</text>
+<text x="600" y="742" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" fill="#b06a3b">theskinchart.com</text>
+</svg>

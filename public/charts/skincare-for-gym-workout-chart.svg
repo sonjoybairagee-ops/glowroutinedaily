@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<rect width="1200" height="800" fill="#f0fcf2"/>
+<rect width="1200" height="150" fill="#206030"/>
+<circle cx="1080" cy="40" r="120" fill="#82d696" opacity="0.45"/><circle cx="60" cy="760" r="90" fill="#82d696" opacity="0.35"/>
+<text x="60" y="62" font-family="DejaVu Sans, Arial, sans-serif" font-size="38" font-weight="bold" fill="#ffffff">Skincare Before + After the Gym Chart</text>
+<text x="60" y="138" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" fill="#f0fcf2">Train hard, break out less  •  The Skin Chart</text>
+<rect x="50" y="190" width="1100" height="74" rx="14" fill="#ffffff" stroke="#82d696" stroke-width="1.5"/>
+<text x="75" y="224" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#206030">Before (indoor)</text>
+<text x="450" y="224" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Remove makeup; light moisturizer only</text>
+<rect x="50" y="276" width="1100" height="74" rx="14" fill="#f0fcf2" stroke="#82d696" stroke-width="1.5"/>
+<text x="75" y="310" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#206030">Before (outdoor)</text>
+<text x="450" y="310" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Light, sweat-resistant SPF 30+</text>
+<rect x="50" y="362" width="1100" height="74" rx="14" fill="#ffffff" stroke="#82d696" stroke-width="1.5"/>
+<text x="75" y="396" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#206030">During</text>
+<text x="450" y="396" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Hands off face; clean towel, pat sweat</text>
+<rect x="50" y="448" width="1100" height="74" rx="14" fill="#f0fcf2" stroke="#82d696" stroke-width="1.5"/>
+<text x="75" y="482" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#206030">Within 30–60 min after</text>
+<text x="450" y="482" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Cleanse face; shower or rinse body</text>
+<rect x="50" y="534" width="1100" height="74" rx="14" fill="#ffffff" stroke="#82d696" stroke-width="1.5"/>
+<text x="75" y="568" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#206030">After shower</text>
+<text x="450" y="568" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Moisturizer; acne wash for back/chest if needed</text>
+<rect x="50" y="620" width="1100" height="74" rx="14" fill="#f0fcf2" stroke="#82d696" stroke-width="1.5"/>
+<text x="75" y="654" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#206030">Laundry</text>
+<text x="450" y="654" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Wash gym clothes and towel after each use</text>
+<text x="60" y="772" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" fill="#206030">theskinchart.com  •  Save this chart for your routine</text>
+</svg>

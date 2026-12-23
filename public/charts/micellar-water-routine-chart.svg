@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<rect width="1200" height="800" fill="#eefcf8"/>
+<rect width="1200" height="150" fill="#206054"/>
+<circle cx="1080" cy="40" r="120" fill="#8cd6c4" opacity="0.45"/><circle cx="60" cy="760" r="90" fill="#8cd6c4" opacity="0.35"/>
+<text x="60" y="62" font-family="DejaVu Sans, Arial, sans-serif" font-size="38" font-weight="bold" fill="#ffffff">Micellar Water Chart: When It Helps, When to</text>
+<text x="60" y="106" font-family="DejaVu Sans, Arial, sans-serif" font-size="38" font-weight="bold" fill="#ffffff">Rinse</text>
+<text x="60" y="138" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" fill="#eefcf8">Handy, but know its limits  •  The Skin Chart</text>
+<rect x="50" y="190" width="1100" height="74" rx="14" fill="#ffffff" stroke="#8cd6c4" stroke-width="1.5"/>
+<text x="75" y="224" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#206054">Light makeup / morning</text>
+<text x="450" y="224" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Micellar water alone is fine</text>
+<rect x="50" y="276" width="1100" height="74" rx="14" fill="#eefcf8" stroke="#8cd6c4" stroke-width="1.5"/>
+<text x="75" y="310" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#206054">Heavy makeup or SPF</text>
+<text x="450" y="310" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Micellar first, then gentle cleanser</text>
+<rect x="50" y="362" width="1100" height="74" rx="14" fill="#ffffff" stroke="#8cd6c4" stroke-width="1.5"/>
+<text x="75" y="396" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#206054">Sensitive or reactive</text>
+<text x="75" y="422" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#206054">day</text>
+<text x="450" y="396" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Micellar, then rinse with water</text>
+<rect x="50" y="448" width="1100" height="74" rx="14" fill="#eefcf8" stroke="#8cd6c4" stroke-width="1.5"/>
+<text x="75" y="482" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#206054">How to apply</text>
+<text x="450" y="482" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Soak pad, press 5 seconds, wipe gently</text>
+<rect x="50" y="534" width="1100" height="74" rx="14" fill="#ffffff" stroke="#8cd6c4" stroke-width="1.5"/>
+<text x="75" y="568" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#206054">Pads needed</text>
+<text x="450" y="568" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">2–3 until the last pad looks clean</text>
+<rect x="50" y="620" width="1100" height="74" rx="14" fill="#eefcf8" stroke="#8cd6c4" stroke-width="1.5"/>
+<text x="75" y="654" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#206054">Never</text>
+<text x="450" y="654" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Scrub back and forth over breakouts</text>
+<text x="60" y="772" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" fill="#206054">theskinchart.com  •  Save this chart for your routine</text>
+</svg>

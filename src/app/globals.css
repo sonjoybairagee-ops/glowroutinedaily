@@ -49,6 +49,8 @@ body {
   font-size: 1.0625rem;
   line-height: 1.75;
   color: color-mix(in srgb, var(--color-ink) 88%, transparent);
+  /* Long bare URLs (e.g. Sources links) must wrap instead of widening the page. */
+  overflow-wrap: anywhere;
 }
 .prose > * + * {
   margin-top: 1.1em;

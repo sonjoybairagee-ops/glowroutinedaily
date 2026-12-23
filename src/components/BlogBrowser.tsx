@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import Link from "next/link";
 import PillarIcon from "@/components/PillarIcon";
 import PostCard from "@/components/PostCard";
@@ -24,6 +24,20 @@ interface BlogBrowserProps {
   popularSearches?: PopularSearch[];
   /** Optional link shown when a search has no results (e.g. search all categories). */
   searchAllHref?: string;
+  /** How many cards to show initially (defaults to pageSize). */
+  initialVisibleCount?: number;
+  /** Step used by "Load more" and when a search/filter resets the list (default 12). */
+  pageSize?: number;
+  /**
+   * True on server-paginated archives (/blog). With no search or filter active,
+   * the browser shows exactly the SSR `posts` slice for this page instead of
+   * slicing the full search index; search/filter still runs across every post.
+   */
+  paginated?: boolean;
+  /** 0-based index of the first SSR post, for the "Showing X–Y of Z" label. */
+  startIndex?: number;
+  /** Server-rendered pagination controls, shown only in the paginated "all" view. */
+  pagination?: ReactNode;
 }
 
 const CHIP_LABELS: Record<string, string> = {
@@ -34,8 +48,6 @@ const CHIP_LABELS: Record<string, string> = {
   "body-care-glow-up": "Body & Glow-Up",
   "makeup-beauty": "Makeup & Beauty",
 };
-
-const PAGE_SIZE = 12;
 
 type ViewMode = "grid" | "list";
 
@@ -48,12 +60,17 @@ export default function BlogBrowser({
   showSavedFilter = true,
   popularSearches = POPULAR_SEARCHES,
   searchAllHref,
+  initialVisibleCount,
+  pageSize = 12,
+  paginated = false,
+  startIndex = 0,
+  pagination,
 }: BlogBrowserProps) {
   const [allPosts, setAllPosts] = useState<PostMeta[]>(posts);
   const [query, setQuery] = useState("");
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [view, setView] = useState<ViewMode>("grid");
-  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const [visibleCount, setVisibleCount] = useState(initialVisibleCount ?? pageSize);
   const [urlReady, setUrlReady] = useState(false);
   const savedSlugs = useSavedSlugs();
 
@@ -124,7 +141,14 @@ export default function BlogBrowser({
     );
   }
 
+  const trimmedQuery = query.trim();
+  // On paginated archives the untouched view is the SSR page slice. As soon as
+  // the visitor searches or filters, results come from the full post set.
+  const isPaginatedView =
+    paginated && activeCategory === "all" && !trimmedQuery;
+
   const filtered = useMemo(() => {
+    if (isPaginatedView) return posts;
     let list = allPosts;
     if (activeCategory === "saved") {
       list = list.filter((post) => savedSlugs.includes(post.slug));
@@ -132,17 +156,30 @@ export default function BlogBrowser({
       list = list.filter((post) => post.category === activeCategory);
     }
     return searchPosts(list, query);
-  }, [allPosts, query, activeCategory, savedSlugs]);
+  }, [allPosts, query, activeCategory, savedSlugs, isPaginatedView, posts]);
 
   const totalPostsCount = totalCount ?? allPosts.length;
-  const visiblePosts = filtered.slice(0, visibleCount);
-  const remainingCount = Math.max(0, filtered.length - visiblePosts.length);
+  const visiblePosts = isPaginatedView
+    ? filtered
+    : filtered.slice(0, visibleCount);
+  const remainingCount = isPaginatedView
+    ? 0
+    : Math.max(0, filtered.length - visiblePosts.length);
 
   useEffect(() => {
-    setVisibleCount(PAGE_SIZE);
-  }, [query, activeCategory]);
+    setVisibleCount(pageSize);
+  }, [query, activeCategory, pageSize]);
 
-  const trimmedQuery = query.trim();
+  const countLabel = trimmedQuery
+    ? `${filtered.length} result${filtered.length === 1 ? "" : "s"} for “${trimmedQuery}”`
+    : isPaginatedView
+      ? `Showing ${startIndex + 1}–${startIndex + visiblePosts.length} of ${totalPostsCount} ${
+          totalPostsCount === 1 ? "routine" : "routines"
+        }`
+      : `Showing ${visiblePosts.length} of ${
+          activeCategory === "all" ? totalPostsCount : filtered.length
+        } ${totalPostsCount === 1 ? "routine" : "routines"}`;
+
   const showFilterRow = showCategoryFilter || showSavedFilter;
 
   return (
@@ -173,11 +210,7 @@ export default function BlogBrowser({
 
           <div className="flex items-center justify-between gap-3 sm:justify-end">
             <p className="text-xs font-medium text-ink/55" aria-live="polite">
-              {trimmedQuery
-                ? `${filtered.length} result${filtered.length === 1 ? "" : "s"} for “${trimmedQuery}”`
-                : `Showing ${visiblePosts.length} of ${
-                    activeCategory === "all" ? totalPostsCount : filtered.length
-                  } ${totalPostsCount === 1 ? "routine" : "routines"}`}
+              {countLabel}
             </p>
             <div
               role="group"
@@ -305,13 +338,15 @@ export default function BlogBrowser({
             <div className="mt-10 text-center">
               <button
                 type="button"
-                onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
+                onClick={() => setVisibleCount((prev) => prev + pageSize)}
                 className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-blush bg-white px-7 py-2.5 text-sm font-semibold text-rose shadow-sm transition hover:-translate-y-0.5 hover:border-rose/50 hover:bg-blush/15"
               >
                 Load more ({remainingCount} remaining)
               </button>
             </div>
           ) : null}
+
+          {isPaginatedView && pagination ? pagination : null}
         </>
       ) : (
         <div className="mt-10 rounded-3xl border border-dashed border-blush bg-white/60 px-6 py-12 text-center">

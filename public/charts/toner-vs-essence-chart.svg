@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<rect width="1200" height="800" fill="#f0fcf4"/>
+<rect width="1200" height="150" fill="#306040"/>
+<circle cx="1080" cy="40" r="120" fill="#96d6aa" opacity="0.45"/><circle cx="60" cy="760" r="90" fill="#96d6aa" opacity="0.35"/>
+<text x="60" y="62" font-family="DejaVu Sans, Arial, sans-serif" font-size="38" font-weight="bold" fill="#ffffff">Toner vs Essence Chart: Korean Steps,</text>
+<text x="60" y="106" font-family="DejaVu Sans, Arial, sans-serif" font-size="38" font-weight="bold" fill="#ffffff">Simplified</text>
+<text x="60" y="138" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" fill="#f0fcf4">Two steps, one simple order  •  The Skin Chart</text>
+<rect x="50" y="190" width="1100" height="74" rx="14" fill="#ffffff" stroke="#96d6aa" stroke-width="1.5"/>
+<text x="75" y="224" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#306040">Toner</text>
+<text x="450" y="224" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Watery; re-wets skin right after cleansing</text>
+<rect x="50" y="276" width="1100" height="74" rx="14" fill="#f0fcf4" stroke="#96d6aa" stroke-width="1.5"/>
+<text x="75" y="310" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#306040">Essence</text>
+<text x="450" y="310" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Slightly viscous; more actives/ferments</text>
+<rect x="50" y="362" width="1100" height="74" rx="14" fill="#ffffff" stroke="#96d6aa" stroke-width="1.5"/>
+<text x="75" y="396" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#306040">Order</text>
+<text x="450" y="396" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Cleanser → toner → essence → serum</text>
+<rect x="50" y="448" width="1100" height="74" rx="14" fill="#f0fcf4" stroke="#96d6aa" stroke-width="1.5"/>
+<text x="75" y="482" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#306040">Dry/dehydrated skin</text>
+<text x="450" y="482" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Use both, layer toner 2–3 times</text>
+<rect x="50" y="534" width="1100" height="74" rx="14" fill="#ffffff" stroke="#96d6aa" stroke-width="1.5"/>
+<text x="75" y="568" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#306040">Oily skin</text>
+<text x="450" y="568" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Pick one; essence alone is often enough</text>
+<rect x="50" y="620" width="1100" height="74" rx="14" fill="#f0fcf4" stroke="#96d6aa" stroke-width="1.5"/>
+<text x="75" y="654" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#306040">How to apply</text>
+<text x="450" y="654" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Press in with palms, do not wipe</text>
+<text x="60" y="772" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" fill="#306040">theskinchart.com  •  Save this chart for your routine</text>
+</svg>

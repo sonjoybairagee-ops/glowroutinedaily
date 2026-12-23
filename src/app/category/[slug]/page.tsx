@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import BlogBrowser from "@/components/BlogBrowser";
+import Faq from "@/components/Faq";
 import PillarIcon from "@/components/PillarIcon";
+import { categoryHub } from "@/lib/hub-content";
 import { getPostsByCategory } from "@/lib/posts";
-import { PILLARS, SITE_URL, pillarBySlug } from "@/lib/site";
+import { faqJsonLd } from "@/lib/seo";
+import { PILLARS, SITE_NAME, SITE_URL, pillarBySlug } from "@/lib/site";
 
 export const dynamicParams = false;
 
@@ -25,14 +28,14 @@ export async function generateMetadata({
     description: pillar.description,
     alternates: { canonical: `/category/${pillar.slug}` },
     openGraph: {
-      title: pillar.name,
+      title: `${pillar.name} | ${SITE_NAME}`,
       description: pillar.description,
       url: `/category/${pillar.slug}`,
       images: [{ url: "/og-default.png", width: 1200, height: 630 }],
     },
     twitter: {
       card: "summary_large_image",
-      title: pillar.name,
+      title: `${pillar.name} | ${SITE_NAME}`,
       description: pillar.description,
       images: ["/og-default.png"],
     },
@@ -50,6 +53,8 @@ export default async function CategoryPage({
 
   const posts = getPostsByCategory(slug);
   const url = `${SITE_URL}/category/${pillar.slug}`;
+  const hub = categoryHub(pillar.slug);
+  const hubFaqLd = faqJsonLd(hub?.faq);
 
   const breadcrumbJsonLd = {
     "@context": "https://schema.org",
@@ -98,6 +103,12 @@ export default async function CategoryPage({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(itemListJsonLd) }}
         />
       ) : null}
+      {hubFaqLd ? (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(hubFaqLd) }}
+        />
+      ) : null}
       <nav aria-label="Breadcrumb" className="text-sm text-ink/60">
         <Link href="/" className="hover:text-rose">Home</Link>
         {" / "}
@@ -118,6 +129,11 @@ export default async function CategoryPage({
         {pillar.name}
       </h1>
       <p className="mt-3 max-w-2xl text-ink/70">{pillar.description}</p>
+      {hub ? (
+        <p className="mt-3 max-w-3xl leading-relaxed text-ink/70">
+          {hub.intro}
+        </p>
+      ) : null}
       <p className="mt-2 text-sm text-ink/60">
         Looking for a different concern?{" "}
         <Link href="/blog" className="font-medium text-rose hover:underline">
@@ -129,6 +145,9 @@ export default async function CategoryPage({
         <BlogBrowser
           posts={posts}
           pillars={PILLARS}
+          totalCount={posts.length}
+          pageSize={posts.length}
+          initialVisibleCount={posts.length}
           showCategoryFilter={false}
           showSavedFilter={false}
           searchAllHref="/blog"
@@ -138,6 +157,8 @@ export default async function CategoryPage({
           Routines for this category are coming soon.
         </p>
       )}
+
+      {hub ? <Faq items={hub.faq} /> : null}
     </div>
   );
 }

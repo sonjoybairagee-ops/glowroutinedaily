@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<rect width="1200" height="800" fill="#f7efe6"/>
+<circle cx="1120" cy="60" r="150" fill="#b07d4f" opacity="0.16"/><circle cx="60" cy="760" r="130" fill="#b07d4f" opacity="0.14"/>
+<rect x="36" y="36" width="1128" height="728" rx="36" fill="#ffffff" stroke="#b07d4f" stroke-width="3"/>
+<text x="600" y="92" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" letter-spacing="5" fill="#b07d4f">MAKEUP BEAUTY · THE SKIN CHART</text>
+<text x="600" y="148" text-anchor="middle" font-family="Georgia,serif" font-size="50" font-weight="bold" fill="#3a322a">Makeup for Mature Skin Chart</text>
+<text x="600" y="206" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" fill="#b07d4f">Soft, Lifted, Natural</text>
+<circle cx="118" cy="251" r="21" fill="#b07d4f"/><text x="118" y="260" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">1</text>
+<text x="158" y="260" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#3a322a">Prep</text>
+<text x="545" y="260" font-family="Arial,sans-serif" font-size="25" fill="#3a322a">Rich moisturizer, few minutes to settle</text>
+<line x1="100" y1="290" x2="1100" y2="290" stroke="#b07d4f" stroke-width="1" opacity="0.3"/>
+<circle cx="118" cy="323" r="21" fill="#b07d4f"/><text x="118" y="332" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">2</text>
+<text x="158" y="332" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#3a322a">Primer</text>
+<text x="545" y="332" font-family="Arial,sans-serif" font-size="25" fill="#3a322a">Hydrating or smoothing, thin layer</text>
+<line x1="100" y1="362" x2="1100" y2="362" stroke="#b07d4f" stroke-width="1" opacity="0.3"/>
+<circle cx="118" cy="395" r="21" fill="#b07d4f"/><text x="118" y="404" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">3</text>
+<text x="158" y="404" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#3a322a">Foundation</text>
+<text x="545" y="404" font-family="Arial,sans-serif" font-size="25" fill="#3a322a">Sheer luminous, damp sponge</text>
+<line x1="100" y1="434" x2="1100" y2="434" stroke="#b07d4f" stroke-width="1" opacity="0.3"/>
+<circle cx="118" cy="467" r="21" fill="#b07d4f"/><text x="118" y="476" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">4</text>
+<text x="158" y="476" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#3a322a">Concealer</text>
+<text x="545" y="476" font-family="Arial,sans-serif" font-size="25" fill="#3a322a">Light, only where needed</text>
+<line x1="100" y1="506" x2="1100" y2="506" stroke="#b07d4f" stroke-width="1" opacity="0.3"/>
+<circle cx="118" cy="539" r="21" fill="#b07d4f"/><text x="118" y="548" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">5</text>
+<text x="158" y="548" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#3a322a">Blush</text>
+<text x="545" y="548" font-family="Arial,sans-serif" font-size="25" fill="#3a322a">High on cheek, blended upward</text>
+<line x1="100" y1="578" x2="1100" y2="578" stroke="#b07d4f" stroke-width="1" opacity="0.3"/>
+<circle cx="118" cy="611" r="21" fill="#b07d4f"/><text x="118" y="620" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">6</text>
+<text x="158" y="620" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#3a322a">Powder</text>
+<text x="545" y="620" font-family="Arial,sans-serif" font-size="25" fill="#3a322a">T-zone only, whisper-light</text>
+<text x="600" y="742" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" fill="#b07d4f">theskinchart.com</text>
+</svg>

@@ -2,16 +2,9 @@ import Link from "next/link";
 import type { PostMeta } from "@/lib/format";
 import { pillarBySlug } from "@/lib/site";
 
-function truncateDescription(text: string, max = 90): string {
-  const clean = text.trim();
-  if (clean.length <= max) return clean;
-  return `${clean.slice(0, max - 1).trimEnd()}…`;
-}
-
 export default function PostCard({ post }: { post: PostMeta }) {
   const pillar = pillarBySlug(post.category);
   const cardImage = post.coverImage ?? post.chartImage;
-  const excerpt = truncateDescription(post.description, 90);
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-blush/40 bg-white shadow-sm transition duration-300 hover:-translate-y-0.5 hover:border-rose/40 hover:shadow-md">
@@ -47,8 +40,10 @@ export default function PostCard({ post }: { post: PostMeta }) {
             {post.title}
           </Link>
         </h3>
-        <p className="mt-2 flex-1 text-sm leading-relaxed text-ink/70">
-          {excerpt}
+        {/* CSS line-clamp keeps the full description in the HTML (no mid-word
+            JS truncation) and clamps visually to three lines. */}
+        <p className="mt-2 line-clamp-3 flex-1 text-sm leading-relaxed text-ink/70">
+          {post.description}
         </p>
         <div className="mt-3 pt-2">
           <Link

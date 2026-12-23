@@ -1,10 +1,24 @@
 import type { Metadata } from "next";
 import { CONTACT_EMAIL, SITE_NAME, SITE_URL } from "@/lib/site";
 
+const DESCRIPTION = `Privacy policy for ${SITE_NAME}: cookies, analytics, advertising and your choices.`;
+
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: `Privacy policy for ${SITE_NAME}: cookies, analytics, advertising and your choices.`,
+  description: DESCRIPTION,
   alternates: { canonical: "/privacy" },
+  openGraph: {
+    title: `Privacy Policy | ${SITE_NAME}`,
+    description: DESCRIPTION,
+    url: "/privacy",
+    images: [{ url: "/og-default.png", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Privacy Policy | ${SITE_NAME}`,
+    description: DESCRIPTION,
+    images: ["/og-default.png"],
+  },
 };
 
 export default function PrivacyPage() {

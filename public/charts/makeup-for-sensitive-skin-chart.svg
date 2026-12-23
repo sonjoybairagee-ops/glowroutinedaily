@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<rect width="1200" height="800" fill="#eef3ea"/>
+<circle cx="1120" cy="60" r="150" fill="#6d8a5a" opacity="0.16"/><circle cx="60" cy="760" r="130" fill="#6d8a5a" opacity="0.14"/>
+<rect x="36" y="36" width="1128" height="728" rx="36" fill="#ffffff" stroke="#6d8a5a" stroke-width="3"/>
+<text x="600" y="92" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" letter-spacing="5" fill="#6d8a5a">MAKEUP BEAUTY · THE SKIN CHART</text>
+<text x="600" y="148" text-anchor="middle" font-family="Georgia,serif" font-size="50" font-weight="bold" fill="#333b2e">Makeup for Sensitive Skin</text>
+<text x="600" y="204" text-anchor="middle" font-family="Georgia,serif" font-size="50" font-weight="bold" fill="#333b2e">Chart</text>
+<text x="600" y="262" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" fill="#6d8a5a">Less Sting, More Calm</text>
+<circle cx="118" cy="307" r="21" fill="#6d8a5a"/><text x="118" y="316" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">1</text>
+<text x="158" y="316" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#333b2e">Base</text>
+<text x="545" y="316" font-family="Arial,sans-serif" font-size="25" fill="#333b2e">Moisturizer first, let it settle</text>
+<line x1="100" y1="346" x2="1100" y2="346" stroke="#6d8a5a" stroke-width="1" opacity="0.3"/>
+<circle cx="118" cy="379" r="21" fill="#6d8a5a"/><text x="118" y="388" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">2</text>
+<text x="158" y="388" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#333b2e">Products</text>
+<text x="545" y="388" font-family="Arial,sans-serif" font-size="25" fill="#333b2e">Fragrance-free, short ingredient lists</text>
+<line x1="100" y1="418" x2="1100" y2="418" stroke="#6d8a5a" stroke-width="1" opacity="0.3"/>
+<circle cx="118" cy="451" r="21" fill="#6d8a5a"/><text x="118" y="460" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">3</text>
+<text x="158" y="460" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#333b2e">New product</text>
+<text x="545" y="460" font-family="Arial,sans-serif" font-size="25" fill="#333b2e">Patch test several days</text>
+<line x1="100" y1="490" x2="1100" y2="490" stroke="#6d8a5a" stroke-width="1" opacity="0.3"/>
+<circle cx="118" cy="523" r="21" fill="#6d8a5a"/><text x="118" y="532" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">4</text>
+<text x="158" y="532" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#333b2e">Application</text>
+<text x="545" y="532" font-family="Arial,sans-serif" font-size="25" fill="#333b2e">Clean sponge/fingers, light pressure</text>
+<line x1="100" y1="562" x2="1100" y2="562" stroke="#6d8a5a" stroke-width="1" opacity="0.3"/>
+<circle cx="118" cy="595" r="21" fill="#6d8a5a"/><text x="118" y="604" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">5</text>
+<text x="158" y="604" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#333b2e">Coverage</text>
+<text x="545" y="604" font-family="Arial,sans-serif" font-size="25" fill="#333b2e">Sheer layers, spot conceal</text>
+<line x1="100" y1="634" x2="1100" y2="634" stroke="#6d8a5a" stroke-width="1" opacity="0.3"/>
+<circle cx="118" cy="667" r="21" fill="#6d8a5a"/><text x="118" y="676" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">6</text>
+<text x="158" y="676" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#333b2e">Removal</text>
+<text x="545" y="676" font-family="Arial,sans-serif" font-size="25" fill="#333b2e">Gentle cleanser, lukewarm water</text>
+<text x="600" y="742" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" fill="#6d8a5a">theskinchart.com</text>
+</svg>

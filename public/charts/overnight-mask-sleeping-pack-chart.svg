@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<rect width="1200" height="800" fill="#eef3fc"/>
+<rect width="1200" height="150" fill="#263460"/>
+<circle cx="1080" cy="40" r="120" fill="#7ea4d6" opacity="0.45"/><circle cx="60" cy="760" r="90" fill="#7ea4d6" opacity="0.35"/>
+<text x="60" y="62" font-family="DejaVu Sans, Arial, sans-serif" font-size="38" font-weight="bold" fill="#ffffff">Sleeping Mask Chart: Overnight Hydration,</text>
+<text x="60" y="106" font-family="DejaVu Sans, Arial, sans-serif" font-size="38" font-weight="bold" fill="#ffffff">Korean Style</text>
+<text x="60" y="138" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" fill="#eef3fc">Wake up bouncy, not greasy  •  The Skin Chart</text>
+<rect x="50" y="190" width="1100" height="74" rx="14" fill="#ffffff" stroke="#7ea4d6" stroke-width="1.5"/>
+<text x="75" y="224" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#263460">How often?</text>
+<text x="450" y="224" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">2–3 nights a week; nightly only if very dry</text>
+<rect x="50" y="276" width="1100" height="74" rx="14" fill="#eef3fc" stroke="#7ea4d6" stroke-width="1.5"/>
+<text x="75" y="310" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#263460">How much?</text>
+<text x="450" y="310" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">A coin-sized amount for the whole face</text>
+<rect x="50" y="362" width="1100" height="74" rx="14" fill="#ffffff" stroke="#7ea4d6" stroke-width="1.5"/>
+<text x="75" y="396" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#263460">Where in the routine?</text>
+<text x="450" y="396" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Last step, over moisturizer</text>
+<rect x="50" y="448" width="1100" height="74" rx="14" fill="#eef3fc" stroke="#7ea4d6" stroke-width="1.5"/>
+<text x="75" y="482" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#263460">Gel or cream?</text>
+<text x="450" y="482" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Gel for oily/combination; cream for dry</text>
+<rect x="50" y="534" width="1100" height="74" rx="14" fill="#ffffff" stroke="#7ea4d6" stroke-width="1.5"/>
+<text x="75" y="568" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#263460">Rinse in the morning?</text>
+<text x="450" y="568" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Just cleanse or rinse with water</text>
+<rect x="50" y="620" width="1100" height="74" rx="14" fill="#eef3fc" stroke="#7ea4d6" stroke-width="1.5"/>
+<text x="75" y="654" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#263460">Skip when?</text>
+<text x="450" y="654" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">On strong retinol or acid nights if sensitive</text>
+<text x="60" y="772" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" fill="#263460">theskinchart.com  •  Save this chart for your routine</text>
+</svg>

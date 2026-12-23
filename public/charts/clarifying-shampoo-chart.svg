@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<rect width="1200" height="800" fill="#e8f1f8"/>
+<circle cx="1120" cy="60" r="150" fill="#3a7ca5" opacity="0.16"/><circle cx="60" cy="760" r="130" fill="#3a7ca5" opacity="0.14"/>
+<rect x="36" y="36" width="1128" height="728" rx="36" fill="#ffffff" stroke="#3a7ca5" stroke-width="3"/>
+<text x="600" y="92" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" letter-spacing="5" fill="#3a7ca5">HAIR CARE · THE SKIN CHART</text>
+<text x="600" y="148" text-anchor="middle" font-family="Georgia,serif" font-size="50" font-weight="bold" fill="#26333d">Clarifying Shampoo Chart</text>
+<text x="600" y="206" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" fill="#3a7ca5">Reset Product Buildup</text>
+<circle cx="118" cy="251" r="21" fill="#3a7ca5"/><text x="118" y="260" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">1</text>
+<text x="158" y="260" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#26333d">Oily scalp / heavy styling</text>
+<text x="545" y="260" font-family="Arial,sans-serif" font-size="25" fill="#26333d">About once a week</text>
+<line x1="100" y1="290" x2="1100" y2="290" stroke="#3a7ca5" stroke-width="1" opacity="0.3"/>
+<circle cx="118" cy="323" r="21" fill="#3a7ca5"/><text x="118" y="332" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">2</text>
+<text x="158" y="332" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#26333d">Normal hair, light products</text>
+<text x="545" y="332" font-family="Arial,sans-serif" font-size="25" fill="#26333d">Every 2-3 weeks</text>
+<line x1="100" y1="362" x2="1100" y2="362" stroke="#3a7ca5" stroke-width="1" opacity="0.3"/>
+<circle cx="118" cy="395" r="21" fill="#3a7ca5"/><text x="118" y="404" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">3</text>
+<text x="158" y="404" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#26333d">Dry or curly hair</text>
+<text x="545" y="404" font-family="Arial,sans-serif" font-size="25" fill="#26333d">Every 3-4 weeks</text>
+<line x1="100" y1="434" x2="1100" y2="434" stroke="#3a7ca5" stroke-width="1" opacity="0.3"/>
+<circle cx="118" cy="467" r="21" fill="#3a7ca5"/><text x="118" y="476" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">4</text>
+<text x="158" y="476" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#26333d">Colour-treated hair</text>
+<text x="545" y="476" font-family="Arial,sans-serif" font-size="25" fill="#26333d">Monthly at most, gentle formula</text>
+<line x1="100" y1="506" x2="1100" y2="506" stroke="#3a7ca5" stroke-width="1" opacity="0.3"/>
+<circle cx="118" cy="539" r="21" fill="#3a7ca5"/><text x="118" y="548" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">5</text>
+<text x="158" y="548" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#26333d">After swimming / hard water</text>
+<text x="545" y="548" font-family="Arial,sans-serif" font-size="25" fill="#26333d">Clarify, then deep condition</text>
+<line x1="100" y1="578" x2="1100" y2="578" stroke="#3a7ca5" stroke-width="1" opacity="0.3"/>
+<circle cx="118" cy="611" r="21" fill="#3a7ca5"/><text x="118" y="620" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">6</text>
+<text x="158" y="620" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#26333d">Always after</text>
+<text x="545" y="620" font-family="Arial,sans-serif" font-size="25" fill="#26333d">Conditioner or mask</text>
+<text x="600" y="742" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" fill="#3a7ca5">theskinchart.com</text>
+</svg>

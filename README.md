@@ -73,6 +73,22 @@ step-by-step → common mistakes → FAQ → internal links to 2–3 related pos
 Safe-advice rules: no fake before/after, no miracle/fairness claims, no
 disease/medicine advice; the disclaimer line is added automatically.
 
+## Dates and updates
+
+Dates are part of our editorial record, so they must stay honest:
+
+- `date` is the day a post is first published. **Never rewrite or backdate it**
+  to fake a publishing cadence. New posts are dated the day they go live.
+- `updated` is optional and is set only when the post's content, chart or
+  facts meaningfully change. It drives `dateModified` in Article JSON-LD, the
+  visible "Updated ..." line in the byline, and `lastmod` in `sitemap.xml`.
+- `npm run content:dates` (`scripts/stagger-dates.mjs`) is disabled: it used
+  to stretch post dates across the season and now exits without touching
+  files. Fix a wrong date by editing that post's frontmatter directly.
+- In `sitemap.ts`, posts use `updated ?? date`; `/blog` and category hubs use
+  the newest post date in their scope; static, tool and legal pages omit
+  `lastmod` rather than stamping the build time. `changefreq` is not emitted.
+
 ## Add AdSense / Adsterra
 
 All in `.env.local` locally + host env settings in production:
@@ -133,15 +149,24 @@ etc. With no endpoint set, the form renders nowhere.
 NEXT_PUBLIC_NEWSLETTER_ENDPOINT=https://…
 ```
 
-It appears in the footer and at the end of every post (with a honeypot field and
-inline success/error states).
+It appears in the footer, at the end of every post, and in a compact block on
+each `/download/<slug>` chart page (with a honeypot field and inline
+success/error states). The chart download itself is never gated behind it.
+
+## ads.txt
+
+`public/ads.txt` holds a commented template only — no placeholder publisher
+IDs are active. When AdSense or another network approves the site, uncomment
+the matching line in `public/ads.txt` and paste in the real ID from your
+dashboard, then redeploy and check `https://theskinchart.com/ads.txt`.
 
 ## Quality checks
 
 ```bash
 npm test            # unit tests: mix checker, routine steps, streak logic
 npm run typecheck   # TypeScript
-npm run validate    # content/frontmatter checks
+npm run validate    # content/frontmatter checks: duplicate titles/descriptions,
+                    # description + title lengths, date/updated sanity
 npm run build       # static export into out/
 ```
 
@@ -179,10 +204,12 @@ public/hero/            hero JPGs + generated AVIF/WebP versions
 public/og/              generated 1200×630 social cards (gitignored)
 public/manifest.webmanifest + PWA/apple icons
 scripts/                chart, OG, hero and icon helpers
-src/app/                pages: home, blog, blog/[slug], category/[slug],
-                        download/[slug], checklist, saved, quiz, mix-checker,
-                        about, privacy, disclaimer, contact,
-                        sitemap.ts, robots.ts
+src/app/                pages: home, blog, blog/page/[page], blog/[slug],
+                        category/[slug], download/[slug], checklist, saved,
+                        quiz, mix-checker, about, privacy, disclaimer,
+                        contact, sitemap.ts, robots.ts
+src/lib/hub-content.ts  /blog + category hub intros and 3-question FAQs
+src/lib/blog-pages.ts   /blog page size (24) and pagination helpers
 src/components/         Header, Footer, PostCard, ChartLightbox, RoutineChecklist,
                         MixChecker, HeroSlider, EmailCapture, Ads, Analytics
 src/lib/site.ts         brand, SITE_URL, Pinterest URL, 5 pillars
@@ -198,5 +225,6 @@ src/lib/track.ts        analytics event helper
 - [ ] Google Search Console + submit sitemap
 - [ ] 15–20 posts → apply AdSense → set `NEXT_PUBLIC_ADSENSE_ID`
 - [ ] Adsterra Social Bar + DirectLink env vars
+- [ ] Replace commented placeholder publisher IDs in `public/ads.txt` with real approved IDs
 - [ ] Umami / Pinterest Tag IDs (optional)
 - [ ] Replace placeholder SVG charts with designed pin/chart images as you go

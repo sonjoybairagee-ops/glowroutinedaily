@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<rect width="1200" height="800" fill="#f0f6fa"/>
+<rect width="1200" height="150" fill="#243848"/>
+<circle cx="1080" cy="40" r="120" fill="#82aac8" opacity="0.45"/><circle cx="60" cy="760" r="90" fill="#82aac8" opacity="0.35"/>
+<text x="60" y="62" font-family="DejaVu Sans, Arial, sans-serif" font-size="38" font-weight="bold" fill="#ffffff">Men&#x27;s Acne Routine Chart: Simple Morning +</text>
+<text x="60" y="106" font-family="DejaVu Sans, Arial, sans-serif" font-size="38" font-weight="bold" fill="#ffffff">Night Steps</text>
+<text x="60" y="138" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" fill="#f0f6fa">Three minutes, morning + night  •  The Skin Chart</text>
+<rect x="50" y="190" width="1100" height="74" rx="14" fill="#ffffff" stroke="#82aac8" stroke-width="1.5"/>
+<text x="75" y="224" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#243848">Morning 1</text>
+<text x="450" y="224" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Gentle cleanser or water rinse</text>
+<rect x="50" y="276" width="1100" height="74" rx="14" fill="#f0f6fa" stroke="#82aac8" stroke-width="1.5"/>
+<text x="75" y="310" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#243848">Morning 2</text>
+<text x="450" y="310" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Moisturizer (gel if oily)</text>
+<rect x="50" y="362" width="1100" height="74" rx="14" fill="#ffffff" stroke="#82aac8" stroke-width="1.5"/>
+<text x="75" y="396" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#243848">Morning 3</text>
+<text x="450" y="396" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">SPF 30+ — non-negotiable for marks</text>
+<rect x="50" y="448" width="1100" height="74" rx="14" fill="#f0f6fa" stroke="#82aac8" stroke-width="1.5"/>
+<text x="75" y="482" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#243848">Night 1</text>
+<text x="450" y="482" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Cleanser, 60 seconds, fingertips</text>
+<rect x="50" y="534" width="1100" height="74" rx="14" fill="#ffffff" stroke="#82aac8" stroke-width="1.5"/>
+<text x="75" y="568" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#243848">Night 2</text>
+<text x="450" y="568" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Treatment: salicylic acid or benzoyl peroxide</text>
+<rect x="50" y="620" width="1100" height="74" rx="14" fill="#f0f6fa" stroke="#82aac8" stroke-width="1.5"/>
+<text x="75" y="654" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#243848">Night 3</text>
+<text x="450" y="654" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Moisturizer; shave with the grain, clean blade</text>
+<text x="60" y="772" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" fill="#243848">theskinchart.com  •  Save this chart for your routine</text>
+</svg>

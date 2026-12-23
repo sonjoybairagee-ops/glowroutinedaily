@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<rect width="1200" height="800" fill="#f3e9f7"/>
+<circle cx="1120" cy="60" r="150" fill="#7d5ba6" opacity="0.16"/><circle cx="60" cy="760" r="130" fill="#7d5ba6" opacity="0.14"/>
+<rect x="36" y="36" width="1128" height="728" rx="36" fill="#ffffff" stroke="#7d5ba6" stroke-width="3"/>
+<text x="600" y="92" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" letter-spacing="5" fill="#7d5ba6">HAIR CARE · THE SKIN CHART</text>
+<text x="600" y="148" text-anchor="middle" font-family="Georgia,serif" font-size="50" font-weight="bold" fill="#362b42">High Porosity Hair Routine</text>
+<text x="600" y="204" text-anchor="middle" font-family="Georgia,serif" font-size="50" font-weight="bold" fill="#362b42">Chart</text>
+<text x="600" y="262" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" fill="#7d5ba6">Seal in Moisture</text>
+<circle cx="118" cy="307" r="21" fill="#7d5ba6"/><text x="118" y="316" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">1</text>
+<text x="158" y="316" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#362b42">Wash</text>
+<text x="545" y="316" font-family="Arial,sans-serif" font-size="25" fill="#362b42">Gentle shampoo, scalp focus</text>
+<line x1="100" y1="346" x2="1100" y2="346" stroke="#7d5ba6" stroke-width="1" opacity="0.3"/>
+<circle cx="118" cy="379" r="21" fill="#7d5ba6"/><text x="118" y="388" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">2</text>
+<text x="158" y="388" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#362b42">Condition</text>
+<text x="545" y="388" font-family="Arial,sans-serif" font-size="25" fill="#362b42">Rich conditioner, detangle wet</text>
+<line x1="100" y1="418" x2="1100" y2="418" stroke="#7d5ba6" stroke-width="1" opacity="0.3"/>
+<circle cx="118" cy="451" r="21" fill="#7d5ba6"/><text x="118" y="460" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">3</text>
+<text x="158" y="460" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#362b42">Leave-in</text>
+<text x="545" y="460" font-family="Arial,sans-serif" font-size="25" fill="#362b42">On soaking-wet hair</text>
+<line x1="100" y1="490" x2="1100" y2="490" stroke="#7d5ba6" stroke-width="1" opacity="0.3"/>
+<circle cx="118" cy="523" r="21" fill="#7d5ba6"/><text x="118" y="532" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">4</text>
+<text x="158" y="532" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#362b42">Cream</text>
+<text x="545" y="532" font-family="Arial,sans-serif" font-size="25" fill="#362b42">Thin layer to hold water</text>
+<line x1="100" y1="562" x2="1100" y2="562" stroke="#7d5ba6" stroke-width="1" opacity="0.3"/>
+<circle cx="118" cy="595" r="21" fill="#7d5ba6"/><text x="118" y="604" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">5</text>
+<text x="158" y="604" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#362b42">Seal</text>
+<text x="545" y="604" font-family="Arial,sans-serif" font-size="25" fill="#362b42">Pea-size oil or butter, ends first</text>
+<line x1="100" y1="634" x2="1100" y2="634" stroke="#7d5ba6" stroke-width="1" opacity="0.3"/>
+<circle cx="118" cy="667" r="21" fill="#7d5ba6"/><text x="118" y="676" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">6</text>
+<text x="158" y="676" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#362b42">Refresh</text>
+<text x="545" y="676" font-family="Arial,sans-serif" font-size="25" fill="#362b42">Water mist + tiny leave-in, day 2-3</text>
+<text x="600" y="742" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" fill="#7d5ba6">theskinchart.com</text>
+</svg>

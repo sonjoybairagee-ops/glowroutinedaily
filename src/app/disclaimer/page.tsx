@@ -1,10 +1,24 @@
 import type { Metadata } from "next";
 import { CONTACT_EMAIL, SITE_NAME } from "@/lib/site";
 
+const DESCRIPTION = `Disclaimer for ${SITE_NAME}: general skincare and hair care information, not medical advice.`;
+
 export const metadata: Metadata = {
   title: "Disclaimer",
-  description: `Disclaimer for ${SITE_NAME}: general skincare and hair care information, not medical advice. Affiliate disclosure included.`,
+  description: DESCRIPTION,
   alternates: { canonical: "/disclaimer" },
+  openGraph: {
+    title: `Disclaimer | ${SITE_NAME}`,
+    description: DESCRIPTION,
+    url: "/disclaimer",
+    images: [{ url: "/og-default.png", width: 1200, height: 630 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Disclaimer | ${SITE_NAME}`,
+    description: DESCRIPTION,
+    images: ["/og-default.png"],
+  },
 };
 
 export default function DisclaimerPage() {

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<rect width="1200" height="800" fill="#fcf4ee"/>
+<rect width="1200" height="150" fill="#783828"/>
+<circle cx="1080" cy="40" r="120" fill="#f0aa8c" opacity="0.45"/><circle cx="60" cy="760" r="90" fill="#f0aa8c" opacity="0.35"/>
+<text x="60" y="62" font-family="DejaVu Sans, Arial, sans-serif" font-size="38" font-weight="bold" fill="#ffffff">Heat Rash Care Chart: Cool, Dry + Calm Steps</text>
+<text x="60" y="138" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" fill="#fcf4ee">Cool, dry, and calm  •  The Skin Chart</text>
+<rect x="50" y="190" width="1100" height="74" rx="14" fill="#ffffff" stroke="#f0aa8c" stroke-width="1.5"/>
+<text x="75" y="224" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#783828">Cool</text>
+<text x="450" y="224" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Cool shower or compress; air conditioning/fan</text>
+<rect x="50" y="276" width="1100" height="74" rx="14" fill="#fcf4ee" stroke="#f0aa8c" stroke-width="1.5"/>
+<text x="75" y="310" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#783828">Dry</text>
+<text x="450" y="310" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Pat dry; loose breathable cotton clothing</text>
+<rect x="50" y="362" width="1100" height="74" rx="14" fill="#ffffff" stroke="#f0aa8c" stroke-width="1.5"/>
+<text x="75" y="396" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#783828">Calm</text>
+<text x="450" y="396" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Light lotion or calamine if itchy; no heavy oils</text>
+<rect x="50" y="448" width="1100" height="74" rx="14" fill="#fcf4ee" stroke="#f0aa8c" stroke-width="1.5"/>
+<text x="75" y="482" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#783828">Avoid</text>
+<text x="450" y="482" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Thick creams, powders in folds, tight synthetics</text>
+<rect x="50" y="534" width="1100" height="74" rx="14" fill="#ffffff" stroke="#f0aa8c" stroke-width="1.5"/>
+<text x="75" y="568" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#783828">Timeline</text>
+<text x="450" y="568" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Usually settles in 2–4 days once cooled</text>
+<rect x="50" y="620" width="1100" height="74" rx="14" fill="#fcf4ee" stroke="#f0aa8c" stroke-width="1.5"/>
+<text x="75" y="654" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#783828">See a doctor if</text>
+<text x="450" y="654" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Pain, pus, spreading redness, fever, or &gt;1 week</text>
+<text x="60" y="772" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" fill="#783828">theskinchart.com  •  Save this chart for your routine</text>
+</svg>

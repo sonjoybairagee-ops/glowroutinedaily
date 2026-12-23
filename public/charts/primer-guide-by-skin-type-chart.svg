@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<rect width="1200" height="800" fill="#f3ecf7"/>
+<circle cx="1120" cy="60" r="150" fill="#7a5ba6" opacity="0.16"/><circle cx="60" cy="760" r="130" fill="#7a5ba6" opacity="0.14"/>
+<rect x="36" y="36" width="1128" height="728" rx="36" fill="#ffffff" stroke="#7a5ba6" stroke-width="3"/>
+<text x="600" y="92" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" letter-spacing="5" fill="#7a5ba6">MAKEUP BEAUTY · THE SKIN CHART</text>
+<text x="600" y="148" text-anchor="middle" font-family="Georgia,serif" font-size="50" font-weight="bold" fill="#332b3d">Primer Guide by Skin Type</text>
+<text x="600" y="204" text-anchor="middle" font-family="Georgia,serif" font-size="50" font-weight="bold" fill="#332b3d">Chart</text>
+<circle cx="118" cy="277" r="21" fill="#7a5ba6"/><text x="118" y="286" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">1</text>
+<text x="158" y="286" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#332b3d">Oily / shiny T-zone</text>
+<text x="545" y="286" font-family="Arial,sans-serif" font-size="25" fill="#332b3d">Mattifying primer, T-zone only</text>
+<line x1="100" y1="316" x2="1100" y2="316" stroke="#7a5ba6" stroke-width="1" opacity="0.3"/>
+<circle cx="118" cy="349" r="21" fill="#7a5ba6"/><text x="118" y="358" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">2</text>
+<text x="158" y="358" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#332b3d">Dry / flaky patches</text>
+<text x="545" y="358" font-family="Arial,sans-serif" font-size="25" fill="#332b3d">Hydrating primer, pressed over patches</text>
+<line x1="100" y1="388" x2="1100" y2="388" stroke="#7a5ba6" stroke-width="1" opacity="0.3"/>
+<circle cx="118" cy="421" r="21" fill="#7a5ba6"/><text x="118" y="430" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">3</text>
+<text x="158" y="430" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#332b3d">Makeup fades fast</text>
+<text x="545" y="430" font-family="Arial,sans-serif" font-size="25" fill="#332b3d">Gripping primer, thin layer</text>
+<line x1="100" y1="460" x2="1100" y2="460" stroke="#7a5ba6" stroke-width="1" opacity="0.3"/>
+<circle cx="118" cy="493" r="21" fill="#7a5ba6"/><text x="118" y="502" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">4</text>
+<text x="158" y="502" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#332b3d">Redness</text>
+<text x="545" y="502" font-family="Arial,sans-serif" font-size="25" fill="#332b3d">Green colour-correcting, targeted</text>
+<line x1="100" y1="532" x2="1100" y2="532" stroke="#7a5ba6" stroke-width="1" opacity="0.3"/>
+<circle cx="118" cy="565" r="21" fill="#7a5ba6"/><text x="118" y="574" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">5</text>
+<text x="158" y="574" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#332b3d">Large pores / texture</text>
+<text x="545" y="574" font-family="Arial,sans-serif" font-size="25" fill="#332b3d">Blurring primer, stippled on</text>
+<line x1="100" y1="604" x2="1100" y2="604" stroke="#7a5ba6" stroke-width="1" opacity="0.3"/>
+<circle cx="118" cy="637" r="21" fill="#7a5ba6"/><text x="118" y="646" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#ffffff">6</text>
+<text x="158" y="646" font-family="Arial,sans-serif" font-size="25" font-weight="bold" fill="#332b3d">Sensitive skin</text>
+<text x="545" y="646" font-family="Arial,sans-serif" font-size="25" fill="#332b3d">Fragrance-free, patch tested</text>
+<text x="600" y="742" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" fill="#7a5ba6">theskinchart.com</text>
+</svg>

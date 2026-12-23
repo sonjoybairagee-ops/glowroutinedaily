@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<rect width="1200" height="800" fill="#f0fcf6"/>
+<rect width="1200" height="150" fill="#305040"/>
+<circle cx="1080" cy="40" r="120" fill="#96d2af" opacity="0.45"/><circle cx="60" cy="760" r="90" fill="#96d2af" opacity="0.35"/>
+<text x="60" y="62" font-family="DejaVu Sans, Arial, sans-serif" font-size="38" font-weight="bold" fill="#ffffff">Body Acne Wash Chart: Back, Chest +</text>
+<text x="60" y="106" font-family="DejaVu Sans, Arial, sans-serif" font-size="38" font-weight="bold" fill="#ffffff">Shoulders</text>
+<text x="60" y="138" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" fill="#f0fcf6">Contact time is the secret  •  The Skin Chart</text>
+<rect x="50" y="190" width="1100" height="74" rx="14" fill="#ffffff" stroke="#96d2af" stroke-width="1.5"/>
+<text x="75" y="224" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#305040">Ingredient</text>
+<text x="450" y="224" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Benzoyl peroxide 5–10% or salicylic acid 2%</text>
+<rect x="50" y="276" width="1100" height="74" rx="14" fill="#f0fcf6" stroke="#96d2af" stroke-width="1.5"/>
+<text x="75" y="310" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#305040">Contact time</text>
+<text x="450" y="310" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Leave on 2–5 minutes before rinsing</text>
+<rect x="50" y="362" width="1100" height="74" rx="14" fill="#ffffff" stroke="#96d2af" stroke-width="1.5"/>
+<text x="75" y="396" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#305040">Frequency</text>
+<text x="450" y="396" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Start 3x/week; build to daily if tolerated</text>
+<rect x="50" y="448" width="1100" height="74" rx="14" fill="#f0fcf6" stroke="#96d2af" stroke-width="1.5"/>
+<text x="75" y="482" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#305040">When</text>
+<text x="450" y="482" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">After workouts; last step in the shower</text>
+<rect x="50" y="534" width="1100" height="74" rx="14" fill="#ffffff" stroke="#96d2af" stroke-width="1.5"/>
+<text x="75" y="568" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#305040">After</text>
+<text x="450" y="568" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Moisturize; SPF on exposed chest/shoulders</text>
+<rect x="50" y="620" width="1100" height="74" rx="14" fill="#f0fcf6" stroke="#96d2af" stroke-width="1.5"/>
+<text x="75" y="654" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#305040">Warning</text>
+<text x="450" y="654" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Benzoyl peroxide bleaches fabric — use white towels</text>
+<text x="60" y="772" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" fill="#305040">theskinchart.com  •  Save this chart for your routine</text>
+</svg>

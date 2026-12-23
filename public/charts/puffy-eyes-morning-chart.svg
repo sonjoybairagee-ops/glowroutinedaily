@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+<rect width="1200" height="800" fill="#f0fafc"/>
+<rect width="1200" height="150" fill="#205460"/>
+<circle cx="1080" cy="40" r="120" fill="#8cccd6" opacity="0.45"/><circle cx="60" cy="760" r="90" fill="#8cccd6" opacity="0.35"/>
+<text x="60" y="62" font-family="DejaVu Sans, Arial, sans-serif" font-size="38" font-weight="bold" fill="#ffffff">Puffy Eyes in the Morning Chart: 10-Minute</text>
+<text x="60" y="106" font-family="DejaVu Sans, Arial, sans-serif" font-size="38" font-weight="bold" fill="#ffffff">De-Puff</text>
+<text x="60" y="138" font-family="DejaVu Sans, Arial, sans-serif" font-size="22" fill="#f0fafc">De-puff in about 10 minutes  •  The Skin Chart</text>
+<rect x="50" y="190" width="1100" height="74" rx="14" fill="#ffffff" stroke="#8cccd6" stroke-width="1.5"/>
+<text x="75" y="224" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#205460">Minute 0–2</text>
+<text x="450" y="224" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Cold compress or chilled spoons, gentle pressure</text>
+<rect x="50" y="276" width="1100" height="74" rx="14" fill="#f0fafc" stroke="#8cccd6" stroke-width="1.5"/>
+<text x="75" y="310" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#205460">Minute 2–4</text>
+<text x="450" y="310" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Caffeine eye gel, tapped along the orbital bone</text>
+<rect x="50" y="362" width="1100" height="74" rx="14" fill="#ffffff" stroke="#8cccd6" stroke-width="1.5"/>
+<text x="75" y="396" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#205460">Minute 4–7</text>
+<text x="450" y="396" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Drainage massage: inner corner outward, light strokes</text>
+<rect x="50" y="448" width="1100" height="74" rx="14" fill="#f0fafc" stroke="#8cccd6" stroke-width="1.5"/>
+<text x="75" y="482" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#205460">Minute 7–10</text>
+<text x="450" y="482" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Sit upright, hydrate, then moisturizer + sunscreen</text>
+<rect x="50" y="534" width="1100" height="74" rx="14" fill="#ffffff" stroke="#8cccd6" stroke-width="1.5"/>
+<text x="75" y="568" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#205460">Night before</text>
+<text x="450" y="568" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">Head slightly raised; less salt and alcohol late</text>
+<rect x="50" y="620" width="1100" height="74" rx="14" fill="#f0fafc" stroke="#8cccd6" stroke-width="1.5"/>
+<text x="75" y="654" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" font-weight="bold" fill="#205460">See a doctor if</text>
+<text x="450" y="654" font-family="DejaVu Sans, Arial, sans-serif" font-size="23" fill="#2b2b2b">One-sided, painful, red, or sudden swelling</text>
+<text x="60" y="772" font-family="DejaVu Sans, Arial, sans-serif" font-size="20" fill="#205460">theskinchart.com  •  Save this chart for your routine</text>
+</svg>

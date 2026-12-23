@@ -11,7 +11,7 @@ export const SITE_NAME = "The Skin Chart";
 export const SITE_TAGLINE =
   "Simple skincare & hair care routines, charts and checklists you can actually follow.";
 export const SITE_DESCRIPTION =
-  "Simple skincare and hair care routines by skin type — step-by-step charts, Korean skincare for beginners, hair growth routines and glow-up checklists. Save them on Pinterest, download the free chart, and glow a little every day.";
+  "Simple skincare and hair care routines by skin type — step-by-step charts for dry, oily and acne-prone skin, Korean skincare and hair growth.";
 
 export const CONTACT_EMAIL = "hello@theskinchart.com";
 
@@ -37,31 +37,31 @@ export const PILLARS: Pillar[] = [
     slug: "korean-skincare",
     name: "Korean Skincare",
     description:
-      "Glass skin routines, the 7-skin method and gentle Korean skincare steps for beginners.",
+      "Glass skin routines, the 7-skin method and gentle Korean skincare steps for beginners — hydrating, lightweight charts for every skin type.",
   },
   {
     slug: "skin-concerns",
     name: "Dark Spots, Dark Circles & Barrier Repair",
     description:
-      "Gentle, honest routines for dark spots, dark circles, dry skin and a damaged skin barrier.",
+      "Gentle, honest routines for dark spots, dark circles, dry skin and a damaged skin barrier — what helps, what to avoid, and realistic timelines.",
   },
   {
     slug: "hair-care",
     name: "Hair Growth & Hair Care",
     description:
-      "Weekly hair care charts, scalp detox, hair growth routines and care for dry or curly hair at home.",
+      "Weekly hair care charts, scalp detox, hair growth routines and gentle care for dry, frizzy or curly hair at home — with realistic timelines.",
   },
   {
     slug: "body-care-glow-up",
     name: "Body Care & Glow-Up",
     description:
-      "Shower routines, body care steps and 7/30-day glow-up checklists for skin and hair.",
+      "Shower routines, body care steps and 7- and 30-day glow-up checklists for smoother, brighter skin and healthier-looking hair.",
   },
   {
     slug: "makeup-beauty",
     name: "Makeup & Beauty",
     description:
-      "Simple makeup charts for beginners — natural no-makeup looks, blush placement, lip combos and 5-minute everyday routines.",
+      "Simple makeup charts for beginners — natural no-makeup looks, blush placement, lip combos and 5-minute everyday routines you can actually recreate.",
   },
 ];
 
